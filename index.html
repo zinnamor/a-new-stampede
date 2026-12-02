@@ -180,22 +180,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 }
 
 /* Decade of crowds */
-.decade { max-width: 84rem; margin-inline: auto; padding-block: 6rem; display: grid; gap: 2rem; }
-.decade h2, .next h2, .fills h2 { font-family: var(--display); font-weight: 600; font-size: 2.25rem; line-height: 1.08; margin: 0; padding-bottom: 0.6rem; border-bottom: 2px solid var(--rule); text-wrap: balance; }
+.next h2, .fills h2 { font-family: var(--display); font-weight: 600; font-size: 2.25rem; line-height: 1.08; margin: 0; padding-bottom: 0.6rem; border-bottom: 2px solid var(--rule); text-wrap: balance; }
 .intro { display: grid; gap: 0.75rem; max-width: 30rem; align-content: start; }
 .intro p { margin: 0; }
-.bars { display: grid; gap: 6px; position: relative; padding-top: 1.6rem; }
-.bar-row { font-family: var(--meta); display: grid; grid-template-columns: 3rem 1fr 7rem; gap: 0.75rem; align-items: center; font-size: 0.9375rem; }
-.bar-row .yr { color: var(--muted); }
-.bar-row .v { text-align: right; }
-.bar-row .pct { color: var(--muted); margin-left: 0.4rem; }
-.track { position: relative; height: 22px; }
-.fill { position: absolute; inset: 0 auto 0 0; background: var(--seat-empty); transform-origin: left center; transition: transform .9s var(--ease); }
-.bar-row.cur .fill { background: var(--seat-full); }
-.bar-row.cur .yr, .bar-row.cur .v { color: var(--ink); font-weight: 600; }
-.cap { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--seat-over); }
-.cap span { font-family: var(--meta); position: absolute; top: 0; right: 9px; font-size: 0.9375rem; color: var(--gold-text); white-space: nowrap; }
-@media (min-width: 900px) { .decade { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem; align-items: end; padding-block: 9rem; } }
 
 /* Margins */
 
@@ -204,7 +191,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 
 /* What fills the stands */
 .fills { max-width: 84rem; margin-inline: auto; padding-block: 6rem; display: grid; gap: 1.5rem; }
-.decade h3, .fills h3 { font-family: var(--display); font-weight: 600; font-size: 1.5rem; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em; padding-bottom: 0.5rem; border-bottom: 2px solid var(--rule); margin: 0; }
+.fills h3 { font-family: var(--display); font-weight: 600; font-size: 1.5rem; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em; padding-bottom: 0.5rem; border-bottom: 2px solid var(--rule); margin: 0; }
 .klegend { font-family: var(--meta); display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.9375rem; color: var(--muted); margin: 0; }
 .klegend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 @media (min-width: 900px) { .fills { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: 3rem; padding-block: 9rem; } .fills > .full { grid-column: 1 / -1; } .fills > .side { grid-column: 2; } }
@@ -297,11 +284,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 /* Entrances: content is visible without script; script adds the starting offset only to what is below the fold. */
 .rise { transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0ms); }
 .rise.wait { opacity: 0; transform: translateY(28px); }
-.bars.wait .fill { transform: scaleX(0); }
 @media (prefers-reduced-motion: reduce) {
   .cover-img, .rise, .fill, .btn, .btn svg, .chip, .step, .panel.swap, .rectrack .run { transition: none !important; animation: none !important; }
   .rise.wait { opacity: 1; transform: none; }
-  .bars.wait .fill { transform: none; }
 }
 </style>
 
@@ -414,16 +399,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 </section>
 
 <section class="wrap">
-  <div class="decade">
-    <div class="intro">
-      <h2 class="rise">A decade of crowds</h2>
-      <p class="rise" style="--d:80ms">Average home attendance by season, with the share of the stadium's 11,075 seats filled. The gold line marks capacity.</p>
-      <p class="small rise" style="--d:140ms">The 2020 season, played in spring 2021, is not shown. 2026 covers all six home games: an average of 8,896, or 80% of capacity and 446 more per game than 2025.</p>
-    </div>
-    <div class="bars" id="bars" role="img" aria-label="Average home attendance by season, 2015 to 2026. Averages ranged from 6,529 in 2018, 59% of capacity, to 8,450 in 2025, 76% of capacity, then rose to 8,896, 80% of capacity, over six home games in 2026."></div>
-  </div>
-</section>
-<section class="wrap">
   <div class="fills" id="range-sec">
     <div class="intro">
       <h2 class="rise">Higher peaks, same floor</h2>
@@ -533,10 +508,6 @@ const STEPS = [
     src: "Source: GoPoly.com box score and recap" },
 ];
 
-const SEASON_AVG = [
-  ["2015", 8392], ["2016", 7571], ["2017", 7520], ["2018", 6529], ["2019", 6563],
-  ["2021", 7952], ["2022", 6772], ["2023", 7392], ["2024", 7445], ["2025", 8450], ["2026", 8896]
-];
 /* Final margins (Cal Poly points minus opponent points), from GoPoly.com season schedules */
 const MARGINS = {
   2022: [["Sept. 1", "at Fresno State", "L 7-35"], ["Sept. 10", "San Diego", "W 28-27", 6782], ["Sept. 17", "at South Dakota", "L 21-38"], ["Oct. 1", "Sacramento State", "L 21-49", 8184], ["Oct. 8", "at Northern Arizona", "L 29-31"], ["Oct. 15", "at Idaho State", "L 31-40"], ["Oct. 22", "Eastern Washington", "L 10-17", 8357], ["Oct. 29", "at UC Davis", "L 17-59"], ["Nov. 5", "at Montana", "L 0-57"], ["Nov. 12", "Montana State", "L 28-72", 5369], ["Nov. 19", "Portland State", "W 49-42", 5168]],
@@ -615,21 +586,6 @@ const HOME_META = {
     r.innerHTML = `<div class="d">${g.date}</div><div class="what"><div class="o">${g.opp}</div><div class="t">${g.home ? "Home at Spanos Stadium" : "Away"}, ${g.time}${g.note ? (g.time.endsWith(".") ? " " : ". ") + g.note : ""}</div></div>`;
     fixtures.appendChild(r);
   });
-
-  /* Season bars */
-  const bars = document.getElementById("bars");
-  const maxV = CAPACITY * 1.04;
-  SEASON_AVG.forEach(([yr, v], i) => {
-    const row = document.createElement("div");
-    row.className = "bar-row" + (i === SEASON_AVG.length - 1 ? " cur" : "");
-    row.innerHTML = `<div class="yr">${yr}</div><div class="track"><div class="fill" style="width:${(v / maxV * 100).toFixed(1)}%; transition-delay:${i * 45}ms"></div></div><div class="v">${fmt(v)}<span class="pct">${Math.round(v / CAPACITY * 100)}%</span></div>`;
-    bars.appendChild(row);
-  });
-  const cap = document.createElement("div");
-  cap.className = "cap";
-  cap.style.left = `calc(3.75rem + (100% - 11.5rem) * ${(CAPACITY / maxV).toFixed(4)})`;
-  cap.innerHTML = "<span>Capacity 11,075</span>";
-  bars.appendChild(cap);
 
   /* Margin chart */
   const LIM = 60;
@@ -904,7 +860,6 @@ const HOME_META = {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("wait"); io.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
     risers.forEach(el => { if (below(el)) { el.classList.add("wait"); io.observe(el); } });
-    if (below(bars)) { bars.classList.add("wait"); io.observe(bars); }
     risers.slice(0, 4).filter(el => !below(el)).forEach(el => {
       el.classList.add("wait");
       requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("wait")));
