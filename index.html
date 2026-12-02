@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Standing Room Only</title>
+<meta name="description" content="Cal Poly football's 2026 season, told through the crowd that outgrew its stadium.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+<style>
+/* Layout: the stadium's 11,075 seats are the page's counter. A pinned seat map fills one dot per 10 fans while the season scrolls past. */
+:root {
+  --bg: #ffffff;
+  --tint: #f3f4f3;
+  --card: #f7f8f7;
+  --card-on: #e4f8f1;
+  --rule: #cfd3d1;
+  --ink: #111111;
+  --muted: #595959;
+  --mint: #1ccb96;
+  --on-mint: #111111;
+  --green: #08744f;
+  --on-green: #ffffff;
+  --gold-text: #8a6100;
+  --on-gold: #111111;
+  --seat-empty: #dfe3e1;
+  --seat-full: #0f9a70;
+  --seat-prev: #93e3c9;
+  --seat-over: #e6ab2b;
+  --turf: #5e9a73;
+  --turf-end: #4a815e;
+  --turf-line: #eef6f1;
+  --win: #08744f;
+  --loss: #b3261e;
+  --close-bg: #111111;
+  --close-ink: #f2f2f2;
+  --close-muted: #b5b5b5;
+  --display: "Oswald", "Arial Narrow", sans-serif;
+  --body: Georgia, "Times New Roman", serif;
+  --meta: "Roboto", Helvetica, Arial, sans-serif;
+  --measure: 36rem;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+:root { color-scheme: light; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.125rem; line-height: 1.55; font-variant-numeric: tabular-nums; }
+a { color: var(--green); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); outline-offset: 3px; }
+.wrap { padding-inline: 16px; }
+@media (min-width: 900px) { .wrap { padding-inline: 32px; } }
+.small { font-family: var(--meta); font-size: 0.9375rem; line-height: 1.45; color: var(--muted); }
+
+/* Masthead band, newsroom-style */
+.masthead { background: var(--mint); color: var(--on-mint); }
+.mast-in { max-width: 84rem; margin-inline: auto; padding: 0.85rem 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; font-family: var(--display); text-transform: uppercase; letter-spacing: 0.04em; }
+.mast-in .sec { font-weight: 600; font-size: 1.125rem; }
+.mast-in .sec i { font-style: italic; text-transform: none; font-weight: 500; letter-spacing: 0; margin-left: 0.35rem; }
+.mast-in .date { font-weight: 500; font-size: 0.9375rem; }
+@media (min-width: 900px) { .mast-in { padding-inline: 32px; } }
+
+/* Hero */
+.dek { font-size: 1.25rem; line-height: 1.5; margin: 0; text-wrap: pretty; }
+.btn { display: inline-flex; align-items: center; gap: 0.6rem; justify-self: start; min-height: 48px; padding: 0 1.25rem; background: var(--mint); color: var(--on-mint); font-family: var(--display); font-weight: 600; font-size: 1.125rem; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; transition: transform .18s var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px); }
+.btn svg { transition: transform .25s var(--ease); }
+.btn:hover svg { transform: translateY(3px); }
+@media (min-width: 900px) { .hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 3rem; padding-block: 3rem 2.5rem; } }
+
+.photo { margin: 0; overflow: hidden; }
+.photo img, .photo video { display: block; width: 100%; height: auto; }
+.photo figcaption { padding-block: 0.6rem 0; }
+.bleed { max-width: 90rem; margin-inline: auto; }
+.bleed figcaption { padding-inline: 16px; max-width: 84rem; margin-inline: auto; }
+
+/* Before */
+/* Cover, record number, lede, photo break */
+.cover { position: relative; min-height: 88svh; display: grid; align-items: end; overflow: hidden; background: #111111; color: #ffffff; }
+.cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); animation: coverzoom 18s ease-out forwards; }
+@keyframes coverzoom { to { transform: scale(1); } }
+.cover-dim { position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.85)); } /* taste-skill-ignore: neutral scrim over the cover photo */
+.cover-in { position: relative; max-width: 84rem; width: 100%; margin-inline: auto; padding: 0 16px 4.5rem; display: grid; gap: 1rem; }
+.cover h1 { font-family: var(--display); font-weight: 600; font-size: clamp(3rem, 9vw, 7rem); line-height: 1; margin: 0; text-wrap: balance; }
+.cover .dek { max-width: 36rem; color: #ffffff; }
+.cover .small { color: #e6e6e6; margin: 0; }
+.cover-cap { position: absolute; right: 16px; bottom: 1rem; margin: 0; max-width: 26rem; text-align: right; }
+.bignum { background: #111111; color: #ffffff; }
+.bignum-in { min-height: 100svh; align-content: center; }
+.bignum-in { width: 100%; max-width: 84rem; margin-inline: auto; padding: 4rem 16px; display: grid; gap: 1.5rem; justify-items: center; text-align: center; }
+.bn-num { font-family: var(--display); font-weight: 600; font-size: clamp(5.5rem, 24vw, 17rem); line-height: 1; margin: 0; color: var(--mint); font-variant-numeric: tabular-nums; }
+.bn-sub { font-size: clamp(1.125rem, 2vw, 1.4rem); line-height: 1.5; max-width: 36rem; margin: 0; color: rgba(255, 255, 255, 0.8); }
+.lede { max-width: 38rem; margin-inline: auto; padding-block: 5rem; display: grid; gap: 1.1rem; }
+.lede p { margin: 0; }
+.lede .lead::first-letter { font-family: var(--display); font-weight: 600; float: left; font-size: 5rem; line-height: 0.8; padding: 0.3rem 0.55rem 0 0; color: var(--green); }
+.pop { margin: 1rem 0; padding: 1.75rem 1.5rem; border-left: 6px solid var(--mint); background: var(--card-on); font-family: var(--display); font-weight: 500; font-style: normal; font-size: clamp(1.5rem, 3.5vw, 2.25rem); line-height: 1.2; }
+.pop cite { display: block; margin-top: 0.75rem; font-family: var(--meta); font-weight: 400; font-size: 1rem; font-style: normal; color: var(--muted); }
+.pop.rise.wait { transform: scale(0.94) translateY(16px); }
+.chunk { position: relative; background-size: cover; background-position: center; background-attachment: fixed; color: #ffffff; }
+.chunk::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); }
+.chunk-in { position: relative; max-width: 84rem; margin-inline: auto; min-height: 70svh; padding: 4rem 16px 1.5rem; display: grid; align-content: space-between; }
+.chunk-line { font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; max-width: 22ch; margin: 18svh 0 0; }
+.chunk-cap { margin: 0; color: #e6e6e6; }
+@media (max-width: 899px) { .chunk { background-attachment: scroll; } .cover-cap { position: static; padding: 0 16px 1rem; text-align: left; } }
+
+/* Scrollytelling */
+.scrolly { position: relative; }
+.graphic {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 1;
+  height: 100svh; background: var(--bg);
+  display: grid; grid-template-rows: auto minmax(120px, 1fr) auto auto; gap: 0.6rem; padding-block: 0.9rem 1rem;
+}
+.board { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 1rem; }
+.count { font-family: var(--display); font-weight: 600; font-size: clamp(3rem, 10vw, 6rem); line-height: 0.84; letter-spacing: -0.02em; }
+.count.over { color: var(--gold-text); }
+.count-label { font-family: var(--meta); font-size: 0.9375rem; color: var(--muted); margin-top: 0.2rem; }
+.game { text-align: right; min-width: 0; }
+.game .opp { font-family: var(--display); font-weight: 600; font-size: 1.75rem; line-height: 1; text-wrap: balance; }
+.game .res { font-family: var(--meta); font-size: 0.9375rem; color: var(--muted); }
+.res .W { color: var(--win); font-weight: 600; }
+.res .L { color: var(--loss); font-weight: 600; }
+.stage { position: relative; min-height: 0; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rectrack { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; align-items: center; }
+.rec { display: grid; grid-template-columns: auto auto; gap: 0.55rem; align-items: center; }
+.rec b { font-family: var(--display); font-weight: 600; font-size: 2.25rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.rec span { font-family: var(--meta); font-size: 0.875rem; line-height: 1.2; color: var(--muted); white-space: nowrap; }
+.rectrack svg { display: block; width: 100%; height: 58px; overflow: visible; }
+.rectrack text { font-family: var(--meta); font-size: 12px; fill: var(--muted); }
+.rectrack .zero { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.rectrack .run { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.rectrack .run.new { stroke-dasharray: 1; animation: recdraw .45s var(--ease) both; }
+.rectrack .todo { fill: var(--seat-empty); }
+.rectrack .w { fill: var(--win); }
+.rectrack .l { fill: var(--bg); stroke: var(--loss); stroke-width: 2.5; }
+@keyframes recdraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (min-width: 900px) { .rectrack svg { height: 72px; } .rec b { font-size: 3rem; } }
+.strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; }
+.chip { font: 500 0.875rem/1 var(--meta); min-height: 34px; padding: 0; border: 0; background: var(--tint); color: var(--muted); cursor: pointer; transition: transform .15s var(--ease); overflow: hidden; }
+.chip.W { background: var(--tint); color: var(--win); }
+.chip.L { background: var(--tint); color: var(--loss); }
+.chip:disabled { cursor: default; opacity: 0.7; }
+.chip:not(:disabled):hover { transform: translateY(-2px); }
+.chip.now.W { background: var(--win); color: #ffffff; }
+.chip.now.L { background: var(--loss); color: #ffffff; }
+.panel { display: grid; gap: 0.45rem; align-content: start; overflow: auto; max-height: 46svh; padding: 1rem 1rem 1.1rem; background: var(--card); border-top: 3px solid var(--mint); }
+.panel.swap { animation: swap .45s var(--ease); }
+@keyframes swap { from { opacity: 0.2; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.steps { position: relative; z-index: 2; }
+.step h3, .panel h3 { font-family: var(--display); font-weight: 600; font-size: 1.75rem; line-height: 1.1; margin: 0; text-wrap: balance; }
+.step p, .panel p { margin: 0; }
+.step blockquote, .panel blockquote { margin: 0; padding-left: 0.9rem; border-left: 3px solid var(--seat-over); font-style: italic; }
+.prev { font-weight: 600; }
+.road { font-family: var(--meta); font-size: 0.9375rem; color: var(--muted); }
+.src { font-family: var(--meta); font-size: 0.9375rem; color: var(--muted); }
+.panel p, .panel blockquote { font-size: 1rem; line-height: 1.5; max-width: 62ch; }
+.panel .src { font-size: 0.9375rem; }
+
+/* Phone: the pinned panel shows the active step; the articles become invisible scroll triggers that screen readers still read. */
+@media (max-width: 559px) {
+  .board { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .game .opp { font-size: 1.5rem; }
+}
+@media (max-width: 899px) {
+  .step { height: 85svh; position: relative; }
+  .steps { pointer-events: none; }
+  .step > * { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 900px) {
+  .scrolly { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: 3rem; max-width: 84rem; margin-inline: auto; }
+  .graphic { grid-column: 2; grid-row: 1; grid-template-rows: auto minmax(0, 1fr) auto; padding-block: 2.5rem 2rem; }
+  .panel { display: none; }
+  .steps { grid-column: 1; grid-row: 1; padding-block: 35vh 45vh; display: grid; gap: 55vh; }
+  .step { background: var(--card); border-top: 3px solid var(--rule); padding: 1.4rem 1.5rem 1.5rem; display: grid; gap: 0.6rem; transition: background-color .35s, transform .35s var(--ease); }
+  .step { opacity: 0.45; }
+  .step.active { opacity: 1; background: var(--card-on); border-top-color: var(--mint); transform: translateX(6px); }
+}
+
+/* Decade of crowds */
+.decade { max-width: 84rem; margin-inline: auto; padding-block: 6rem; display: grid; gap: 2rem; }
+.decade h2, .next h2, .fills h2 { font-family: var(--display); font-weight: 600; font-size: 2.25rem; line-height: 1.08; margin: 0; padding-bottom: 0.6rem; border-bottom: 2px solid var(--rule); text-wrap: balance; }
+.intro { display: grid; gap: 0.75rem; max-width: 30rem; align-content: start; }
+.intro p { margin: 0; }
+.bars { display: grid; gap: 6px; position: relative; padding-top: 1.6rem; }
+.bar-row { font-family: var(--meta); display: grid; grid-template-columns: 3rem 1fr 7rem; gap: 0.75rem; align-items: center; font-size: 0.9375rem; }
+.bar-row .yr { color: var(--muted); }
+.bar-row .v { text-align: right; }
+.bar-row .pct { color: var(--muted); margin-left: 0.4rem; }
+.track { position: relative; height: 22px; }
+.fill { position: absolute; inset: 0 auto 0 0; background: var(--seat-empty); transform-origin: left center; transition: transform .9s var(--ease); }
+.bar-row.cur .fill { background: var(--seat-full); }
+.bar-row.cur .yr, .bar-row.cur .v { color: var(--ink); font-weight: 600; }
+.cap { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--seat-over); }
+.cap span { font-family: var(--meta); position: absolute; top: 0; right: 9px; font-size: 0.9375rem; color: var(--gold-text); white-space: nowrap; }
+@media (min-width: 900px) { .decade { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem; align-items: end; padding-block: 9rem; } }
+
+/* Margins */
+
+
+/* Every season, one stadium */
+
+/* What fills the stands */
+.fills { max-width: 84rem; margin-inline: auto; padding-block: 6rem; display: grid; gap: 1.5rem; }
+.decade h3, .fills h3 { font-family: var(--display); font-weight: 600; font-size: 1.5rem; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em; padding-bottom: 0.5rem; border-bottom: 2px solid var(--rule); margin: 0; }
+.klegend { font-family: var(--meta); display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.9375rem; color: var(--muted); margin: 0; }
+.klegend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+@media (min-width: 900px) { .fills { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: 3rem; padding-block: 9rem; } .fills > .full { grid-column: 1 / -1; } .fills > .side { grid-column: 2; } }
+
+/* Offseason text before the scrolly */
+.pre { max-width: 84rem; margin-inline: auto; padding-block: 5rem 4rem; display: grid; gap: 2.5rem; }
+.pre article { display: grid; gap: 1rem; align-content: start; max-width: 38rem; }
+.pre h2 { font-family: var(--display); font-weight: 600; font-size: 2rem; line-height: 1.1; margin: 0; }
+.pre p { margin: 0; }
+.pre blockquote { margin: 0; padding-left: 0.9rem; border-left: 3px solid var(--seat-over); font-style: italic; }
+.pre-go { font-weight: 700; max-width: 38rem; }
+@media (min-width: 900px) { .pre { grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; } .pre-go { grid-column: 1 / -1; } }
+
+/* Season lines, ceiling and floor, attention */
+.rg { display: grid; gap: 0.8rem; }
+.rg-row { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.25rem 0.5rem; align-items: center; font-family: var(--meta); }
+.rg-row b { font-weight: 500; }
+.rg-t { position: relative; height: 16px; background: var(--tint); }
+.rg-b { position: absolute; top: 0; bottom: 0; background: #aab2ae; }
+.rg-row.cur .rg-b { background: var(--seat-full); }
+.rg-a { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; background: var(--ink); }
+.rg-c { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--seat-over); }
+.rg-row span { grid-column: 2; font-size: 0.9375rem; color: var(--muted); }
+.ig-fig { margin: 0.5rem auto; width: 100%; max-width: 360px; display: grid; gap: 0.6rem; }
+@media (min-width: 900px) {
+  .lede { max-width: 62rem; grid-template-columns: min(320px, calc((100svh - 280px) * 0.8)) minmax(0, 38rem); column-gap: 4rem; justify-content: center; }
+  .lede > :not(.ig-fig) { grid-column: 2; }
+  .ig-fig { grid-column: 1; grid-row: 1 / span 6; align-self: start; position: sticky; top: 1.5rem; margin: 0; max-width: none; }
+}
+.ig-fig > figcaption { font-family: var(--meta); font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
+.ig { background: #ffffff; border: 1px solid #dbdbdb; border-radius: 8px; overflow: hidden; font-family: var(--meta); color: #111111; } /* taste-skill-ignore: mock Instagram post frame */
+.ig-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.ig-av { display: flex; flex-shrink: 0; }
+.ig-av span { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 2px solid #ffffff; font: 700 10px/1 var(--meta); color: #ffffff; }
+.ig-av .a1 { background: #111111; }
+.ig-av .a2 { background: var(--green); margin-left: -10px; }
+.ig-who { display: grid; line-height: 1.25; min-width: 0; }
+.ig-who b { font-size: 14px; font-weight: 600; }
+.ig-who span { font-size: 12px; color: #737373; }
+.ig-media { position: relative; background: #000000; }
+.ig-media video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 70%; }
+.ig-sound { position: absolute; right: 10px; top: 10px; min-height: 36px; padding: 0 0.8rem; border: 0; border-radius: 4px; background: rgba(0, 0, 0, 0.65); color: #ffffff; font: 500 0.8125rem/1 var(--meta); cursor: pointer; }
+.ig-sound:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.ig-actions { display: flex; gap: 14px; padding: 10px 12px 6px; }
+.ig-actions svg { width: 24px; height: 24px; fill: none; stroke: #111111; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.ig-actions .ig-save { margin-left: auto; }
+.ig .ig-heart { fill: #ed4956; stroke: #ed4956; transform-origin: center; }
+.ig .ig-heart.beat { animation: igpop .45s var(--ease); }
+@keyframes igpop { 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.lede .ig p { margin: 0; padding: 0 12px; font-size: 14px; line-height: 1.45; }
+.lede .ig .ig-likes { font-weight: 600; font-variant-numeric: tabular-nums; }
+.lede .ig .ig-cap { padding-top: 4px; }
+.lede .ig .ig-more { color: #737373; padding-top: 4px; }
+.lede .ig .ig-date { font-size: 11px; letter-spacing: 0.03em; text-transform: uppercase; color: #737373; padding: 6px 12px 12px; }
+
+/* The building */
+.building { background: var(--tint); }
+.building-in { max-width: 84rem; margin-inline: auto; padding-block: 4rem; display: grid; gap: 2rem; }
+.building figure { margin: 0; display: grid; gap: 0.6rem; }
+.building img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+@media (min-width: 900px) { .building-in { grid-template-columns: 1fr 1fr; padding-block: 6rem; } .building figure:last-child { margin-top: 6rem; } }
+
+/* Quote */
+.quote { max-width: 84rem; margin-inline: auto; padding-block: 6rem; display: grid; gap: 1.75rem; align-items: center; }
+.quote video { aspect-ratio: 16 / 9; object-fit: cover; background: var(--tint); }
+.quote blockquote { margin: 0; padding-left: 1rem; border-left: 4px solid var(--mint); font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1.2; text-wrap: balance; max-width: 26rem; }
+.quote cite { display: block; margin-top: 0.9rem; font-style: normal; font-family: var(--meta); font-size: 1rem; }
+@media (min-width: 800px) { .quote { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; padding-block: 9rem; } .quote blockquote { font-size: 2.25rem; } }
+
+/* Rest of the season */
+.next { max-width: 84rem; margin-inline: auto; padding-block: 6rem; display: grid; gap: 1.5rem; }
+.fixtures { display: grid; gap: 4px; }
+.fixture { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; padding: 0.9rem 1rem; background: var(--tint); align-items: baseline; }
+.fixture .what { display: grid; gap: 0.3rem; min-width: 0; }
+.fixture.home { background: var(--card-on); }
+.fixture .d { font-family: var(--meta); font-size: 0.9375rem; color: var(--muted); }
+.fixture .o { font-family: var(--display); font-weight: 600; font-size: 1.75rem; line-height: 1.1; }
+.fixture .t { font-family: var(--meta); font-size: 0.9375rem; color: var(--muted); }
+.fixture.home .o { color: var(--green); }
+@media (min-width: 900px) { .next { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem; padding-block: 9rem; } }
+
+/* Close */
+.close { background: var(--close-bg); color: var(--close-ink); border-top: 6px solid var(--mint); }
+.close-in { max-width: 84rem; margin-inline: auto; padding-block: 5rem 3rem; display: grid; gap: 2rem; }
+.close .name { font-family: var(--display); font-weight: 600; font-size: clamp(2.5rem, 8vw, 6rem); line-height: 1.02; margin: 0; }
+.close .notes { font-family: var(--meta); display: grid; gap: 0.75rem; max-width: 38rem; font-size: 1rem; line-height: 1.55; color: var(--close-ink); }
+.close .notes p { margin: 0; }
+.close a { color: var(--close-ink); }
+
+/* Entrances: content is visible without script; script adds the starting offset only to what is below the fold. */
+.rise { transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0ms); }
+.rise.wait { opacity: 0; transform: translateY(28px); }
+.bars.wait .fill { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) {
+  .cover-img, .rise, .fill, .btn, .btn svg, .chip, .step, .panel.swap, .rectrack .run { transition: none !important; animation: none !important; }
+  .rise.wait { opacity: 1; transform: none; }
+  .bars.wait .fill { transform: none; }
+}
+</style>
+
+<nav class="masthead" data-ui aria-label="Section"><div class="mast-in"><span class="sec">Sports<i>Cal Poly Football</i></span><span class="date">Special report · Nov. 9, 2026</span></div></nav>
+
+<header class="cover">
+  <img id="heroImg" class="cover-img" src="img/establishing.jpg" alt="Cal Poly players gather on the sideline beneath the scoreboard at Spanos Stadium as fans fill the stands at dusk." width="2000" height="1333">
+  <div class="cover-dim" aria-hidden="true"></div>
+  <div class="cover-in">
+    <h1 class="rise">Standing Room Only</h1>
+    <p class="dek rise" style="--d:120ms">A new coach, a $45 million building and a crowd bigger than the stadium was built to hold. In 2026, San Luis Obispo is asking whether Cal Poly is becoming a football school.</p>
+    <p class="small rise" style="--d:220ms">by <b>Amanda Avila</b> · Photos and graphics by <b>Zack Innamorati</b></p>
+  </div>
+  <p class="cover-cap small">Fans fill Mustang Memorial Field at Alex G. Spanos Stadium during a 2026 home game.</p>
+</header>
+
+<section class="bignum" aria-label="Record crowd">
+  <div class="bignum-in">
+    <p class="bn-num rise" id="bigNum" data-to="11186">11,186</p>
+    <p class="bn-sub rise" style="--d:900ms">fans packed Alex G. Spanos Stadium for the season opener on Aug. 28, the biggest crowd in program history and 111 more than the stadium was built to hold.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="lede">
+      <p class="lead rise">With 9 seconds left, Cal Poly quarterback Anthony Grigsby Jr. threw a 34-yard touchdown pass to lift the Mustangs to a 38-34 season-opening victory against Idaho.</p>
+      <p class="rise">A record number of fans flooded the field.</p>
+    <blockquote class="pop rise">“I’ve never seen anything like this before.”<cite>Terry Veal, Cal Poly’s public address announcer of seven years</cite></blockquote>
+    <figure class="ig-fig rise" style="--d:120ms">
+      <div class="ig" data-ui>
+        <div class="ig-head">
+          <div class="ig-av" aria-hidden="true"><span class="a1">espn</span><span class="a2">CP</span></div>
+          <div class="ig-who"><b>espncfb and calpolyfootball</b><span>Original audio</span></div>
+        </div>
+        <div class="ig-media">
+          <video id="reel" muted loop playsinline preload="auto" poster="img/idaho-reel.jpg" aria-label="Cal Poly's game-winning fourth-down touchdown pass against Idaho, as posted by ESPN College Football">
+            <source src="img/idaho-reel.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="ig-sound" id="reelSound" aria-pressed="false">Sound on</button>
+        </div>
+        <div class="ig-actions" aria-hidden="true">
+          <svg class="ig-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.4 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M21.5 3.5 10.6 13.4M21.5 3.5l-6.9 17-4-7.1-7.1-4z"/></svg>
+          <svg class="ig-save" viewBox="0 0 24 24"><path d="M19 21.5 12 16l-7 5.5V3.5h14z"/></svg>
+        </div>
+        <p class="ig-likes"><span id="igLikes" data-to="60750">60,750</span> likes</p>
+        <p class="ig-cap"><b>espncfb</b> College football is so back.</p>
+        <p class="ig-more">View all 380 comments</p>
+        <p class="ig-date">August 28, 2026</p>
+      </div>
+    </figure>
+      <p class="rise">Ten weeks later, that excitement had faded. Cal Poly had lost four straight games, capped by a 38-10 loss to Northern Arizona in its last home game of the season.</p>
+      <p class="rise">But one question lingered: Could Cal Poly become a football school?</p>
+      <p class="rise">Under new head coach Tim Skipper, with the $45 million John Madden Football Center completed and a season-opening victory on national television, the Mustangs gave the community a reason to take a second look at the Cal Poly football program this year.</p>
+  </div>
+</section>
+
+<section class="chunk" style="background-image:url('assets/calpolyfootballstadiumin2023.jpg')">
+  <div class="chunk-in">
+    <p class="chunk-line rise">From 2015 through 2025, Cal Poly never averaged more than 8,450 fans a game.</p>
+    <p class="chunk-cap small">Spanos Stadium during a 2023 game against Northern Colorado. Photo by AlmanacHobbyist, CC0, via Wikimedia Commons.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="pre">
+    <article>
+      <h2 class="rise">A new head coach</h2>
+      <p class="rise">On Dec. 3, 2025, Cal Poly named Tim Skipper the 19th head coach in program history.</p>
+      <p class="rise">All eyes were on Skipper as he took over for Paul Wulff at the helm. In Wulff’s three seasons, the Mustangs won just five Big Sky games. Beau Baldwin’s three-year tenure prior produced just two. Cal Poly hadn’t had a winning season in a decade.</p>
+      <p class="rise">Skipper, a former UCLA interim head coach, was expected to turn things around. Since his introductory press conference, he preached a culture change built around an “expect to win” mentality.</p>
+      <blockquote class="pop rise">“We have a new resilience to this program. We truly believe that every time we go out on the field, we're gonna win.”<cite>Kian Salehi, Cal Poly senior</cite></blockquote>
+      <p class="rise">Quarterback Anthony Grigsby Jr. remembers what he told Skipper in their first meeting:</p>
+      <blockquote class="rise">“Coach, I don't want to be given a spot. I want to earn it.”</blockquote>
+    </article>
+    <article>
+      <h2 class="rise">A home of their own</h2>
+      <p class="rise">The $45 million John Madden Football Center opened beside the stadium on June 6, named for the Hall of Fame coach and broadcaster who played at Cal Poly. The football-only facility gave players a place to eat, train and spend time together, strengthening the locker room culture Skipper wanted to build.</p>
+      <blockquote class="rise">“We're together all the time. … It's a big space for us to just be a family.”</blockquote>
+      <p class="small rise">Anthony Grigsby Jr., interview by Amanda Avila.</p>
+    </article>
+    <p class="pre-go rise">From 2015 through 2025, Cal Poly never averaged more than 8,450 fans a game in a stadium built for 11,075. Below, each dot is 10 people. Scroll and watch the seats fill, game by game.</p>
+  </div>
+</section>
+
+<section class="scrolly" id="season" aria-label="Season timeline">
+  <div class="graphic wrap">
+    <div class="board" aria-hidden="true">
+      <div>
+        <div class="count" id="count">0</div>
+        <div class="count-label" id="countLabel">fans</div>
+      </div>
+      <div class="game">
+        <div class="opp" id="opp">&nbsp;</div>
+        <div class="res" id="res">&nbsp;</div>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true"><canvas id="seats"></canvas></div>
+    <div style="display:grid; gap:0.45rem">
+      <div class="rectrack" aria-hidden="true">
+        <div class="rec"><b id="recNum">0-0</b><span>2026 record<br><span id="recConf">0-0 Big Sky</span></span></div>
+        <svg id="recLine"></svg>
+      </div>
+      <div class="strip" id="strip" role="group" aria-label="Jump to a game"></div>
+    </div>
+    <div class="panel" id="panel" aria-hidden="true"></div>
+  </div>
+  <div class="steps wrap" id="steps"></div>
+</section>
+
+<section class="wrap">
+  <div class="decade">
+    <div class="intro">
+      <h2 class="rise">A decade of crowds</h2>
+      <p class="rise" style="--d:80ms">Average home attendance by season, with the share of the stadium's 11,075 seats filled. The gold line marks capacity.</p>
+      <p class="small rise" style="--d:140ms">The 2020 season, played in spring 2021, is not shown. 2026 covers all six home games: an average of 8,896, or 80% of capacity and 446 more per game than 2025.</p>
+    </div>
+    <div class="bars" id="bars" role="img" aria-label="Average home attendance by season, 2015 to 2026. Averages ranged from 6,529 in 2018, 59% of capacity, to 8,450 in 2025, 76% of capacity, then rose to 8,896, 80% of capacity, over six home games in 2026."></div>
+  </div>
+</section>
+<section class="wrap">
+  <div class="fills" id="range-sec">
+    <div class="intro">
+      <h2 class="rise">Higher peaks, same floor</h2>
+      <p class="rise">The biggest crowd has grown every year since 2022, from 8,357 to 11,186. The smallest stopped rising: 6,403 in 2025 and 6,234 in 2026.</p>
+    </div>
+    <div class="side" style="display:grid; gap:0.75rem; align-content:start;">
+      <div class="rg" id="range"></div>
+      <p class="klegend"><span><i style="background:#aab2ae; border-radius:0"></i>Smallest to biggest crowd</span><span><i style="background:var(--ink); border-radius:0; width:3px"></i>Season average</span><span><i style="background:var(--seat-over); border-radius:0; width:3px"></i>Capacity</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="building">
+  <div class="building-in wrap">
+    <figure class="rise">
+      <img src="assets/johnmaddenfootballcentersigninsanluisobispocain2023.jpg" alt="A fence banner on the Cal Poly campus reads John Madden Football Center, Coming Soon." width="1800" height="946">
+      <figcaption class="small">May 2023: a fence banner promises the John Madden Football Center. Photo by AlmanacHobbyist, CC BY-SA 4.0, via Wikimedia Commons.</figcaption>
+    </figure>
+    <figure class="rise" style="--d:120ms">
+      <img src="img/interview-wide.jpg" alt="Amanda Avila interviews quarterback Anthony Grigsby Jr. in a room with windows overlooking Spanos Stadium." width="1600" height="900">
+      <figcaption class="small">October 2026: Avila interviews quarterback Anthony Grigsby Jr. above the stadium.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="quote">
+    <figure class="photo rise">
+      <video id="loop" muted loop playsinline preload="metadata" poster="img/grigsby-close.jpg" aria-label="Anthony Grigsby Jr. speaking during his interview">
+        <source src="img/grigsby-loop.mp4" type="video/mp4">
+      </video>
+    </figure>
+    <div class="rise" style="--d:120ms">
+      <blockquote>We're thinking about taking someone else's dreams and making it our own.</blockquote>
+      <cite class="small">Anthony Grigsby Jr., Cal Poly quarterback</cite>
+    </div>
+  </div>
+</section>
+
+<figure class="photo bleed">
+  <img src="img/fans.jpg" alt="A crowd of Cal Poly fans in green, some holding green and gold pom-poms, watches from the stands of Spanos Stadium." width="2000" height="1333">
+  <figcaption class="small">Students, alumni and families share the home stands.</figcaption>
+</figure>
+
+<section class="wrap">
+  <div class="next">
+    <div class="intro">
+      <h2 class="rise">One game left</h2>
+      <p class="rise" style="--d:80ms">The home schedule is over. One game remains, at rival UC Davis on Nov. 21.</p>
+    </div>
+    <div class="fixtures" id="fixtures"></div>
+  </div>
+</section>
+
+<footer class="close">
+  <div class="close-in wrap">
+    <p class="name rise">Standing Room Only</p>
+    <div class="notes">
+      <p>By Amanda Avila. Photos and graphics by Zack Innamorati. A Cal Poly journalism senior project.</p>
+      <p>How we made this: each dot is 10 fans, rounded to the nearest 10. Attendance comes from official Cal Poly box scores at <a href="https://gopoly.com/sports/football/schedule/2026">GoPoly.com</a> and NCAA attendance reports. Averages for 2021 and 2022 were calculated from per-game box scores. Listed capacity of 11,075 is from GoPoly.com. The seat map shows the count, not the real seating chart.</p>
+      <p>Interview with Anthony Grigsby Jr. by Amanda Avila, October 2026.</p>
+      <p>Pictures: <a href="https://commons.wikimedia.org/wiki/File:CalPolyFootballStadiumIn2023.jpg">“CalPolyFootballStadiumIn2023”</a> by AlmanacHobbyist, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:JohnMaddenFootballCenterSignInSanLuisObispoCAIn2023.jpg">“JohnMaddenFootballCenterSignInSanLuisObispoCAIn2023”</a> by AlmanacHobbyist, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; both via Wikimedia Commons. Cal Poly "CP" logo from <a href="https://commons.wikimedia.org/wiki/File:Cal_Poly_Mustangs_logo.svg">Wikimedia Commons</a>; the mark belongs to Cal Poly. All other photos and the interview video by Zack Innamorati. The Idaho touchdown video is from ESPN College Football and Cal Poly Football on Instagram.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== Story data: edit text and numbers here ===== */
+const CAPACITY = 11075;
+const FANS_PER_DOT = 10;
+
+const NON_CONFERENCE = ["cwu", "sjsu", "usd"];
+const SCHEDULE = [
+  { id: "idaho", short: "IDA", date: "Aug. 28", opp: "Idaho", home: true, result: "W", score: "38-34" },
+  { id: "cwu",   short: "CWU", date: "Sept. 5", opp: "Central Washington", home: true, result: "W", score: "24-17" },
+  { id: "sjsu",  short: "SJSU", date: "Sept. 12", opp: "at San Jose State", home: false, result: "L", score: "20-30" },
+  { id: "usd",   short: "USD", date: "Sept. 19", opp: "San Diego", home: true, result: "L", score: "35-38" },
+  { id: "ewu",   short: "EWU", date: "Sept. 26", opp: "at Eastern Washington", home: false, result: "W", score: "31-27" },
+  { id: "weber", short: "WSU", date: "Oct. 3", opp: "Weber State", home: true, result: "L", score: "34-42 (2OT)" },
+  { id: "isu",   short: "ISU", date: "Oct. 10", opp: "at No. 16 Idaho State", home: false, result: "W", score: "25-24" },
+  { id: "unc",   short: "UNC", date: "Oct. 17", opp: "at Northern Colorado", home: false, result: "L", score: "18-28" },
+  { id: "utt",   short: "UTU", date: "Oct. 24", opp: "Utah Tech", home: true, result: "L", score: "26-43" },
+  { id: "msu",   short: "MSU", date: "Oct. 31", opp: "at No. 3 Montana State", home: false, result: "L", score: "7-61" },
+  { id: "nau",   short: "NAU", date: "Nov. 7", opp: "No. 6 Northern Arizona", home: true, result: "L", score: "10-38" },
+  { id: "ucd",   short: "UCD", date: "Nov. 21", opp: "at UC Davis", home: false, time: "1 p.m." }
+];
+
+/* Home games only; road results are listed inside each step. The date opens each step's first sentence. */
+const STEPS = [
+  { kind: "home", game: "idaho", fans: 11186, prev: [2023, 6028], title: "The night Spanos overflowed",
+    body: "<p>The changes were on national display in the season opener, the first nationally televised ESPN game at Mustang Memorial Field in program history.</p><p>The athletics marketing team capitalized on the momentum by hosting the first-ever student tailgate on Chase Lawn, offering free food and, for students 21 and older, free beer. Hours before kickoff, crowds gathered and lines of students stretched outside the stadium.</p><blockquote>“It’s so fun being around so many people. I mean look at this, you've never seen this at Cal Poly before. Like c’mon, this is awesome.”</blockquote><p class=\"src\">Vincent Matesso, senior</p><p>A record crowd of 11,186 packed Alex G. Spanos Stadium, 111 more than its listed capacity. An entire section of shirtless students swung their shirts overhead. Even as the Mustangs were trailing in the final minute, the crowd stayed.</p><p>The last-minute touchdown pass went viral on ESPN’s social media. For the first time in a long time, people were talking about Cal Poly football.</p><blockquote>“The big thing is, everybody got to see what Cal Poly has to offer.”</blockquote><p class=\"src\">Tim Skipper, postgame press conference</p>",
+    src: "Source: GoPoly.com box score, recap and game preview; interviews by Amanda Avila" },
+  { kind: "home", game: "cwu", fans: 8034, title: "Two and oh",
+    body: "<p>Cal Poly defended its home turf with a 24-17 win over Central Washington, securing back-to-back wins and giving the program its first 2-0 start since 2012. Down 7-0, the Mustangs scored the next 24 points.</p><p>The crowd of 8,034 was the smallest of the season's first four home games.</p>",
+    src: "Source: GoPoly.com box score and recap" },
+  { kind: "home", game: "usd", fans: 10259, prev: [2023, 6249], title: "Homecoming heartbreak",
+    body: "<p>Back in San Luis Obispo for Homecoming, massive tailgate crowds and 10,259 fans set the stage for a nail-biter. Cal Poly climbed back from 35-21, and Grigsby's 10-yard touchdown pass to Fidel Pitts tied it with eight minutes left. San Diego won the nonconference game on Emiliano Salazar's 38-yard field goal with 2 seconds on the clock.</p>",
+    src: "Source: GoPoly.com box score and recap" },
+  { kind: "home", game: "weber", fans: 11186, prev: [2023, 4829], title: "Sold out, again",
+    body: "<p>A second sellout crowd of 11,186 watched another instant classic. Weber State tied the game with a field goal with 55 seconds left, and fans roared as it pushed into double overtime before Weber State punched in the winning score. The loss dropped Cal Poly to 2-1 in the Big Sky, though the crowd's energy never wavered.</p><p>A few days later, Grigsby was not counting losses:</p><blockquote>“Right now we're 3-3, but if you really look at it, we're 0-0.”</blockquote>",
+    src: "Source: GoPoly.com box score and recap; interview by Amanda Avila" },
+  { kind: "home", game: "utt", fans: 6478, title: "The quietest Saturday",
+    body: "<p>Only 6,478 fans came out for the Honored Alum Game, the smallest crowd of the season to that point. Utah Tech arrived winless at 0-7, led 20-11 at halftime and won 43-26, Cal Poly's worst loss of the season to that point.</p><p>Grigsby came out of the game for Bo Kelly, a change some fans had been asking for. Many fans left early. Cal Poly fell to 4-5 and 3-3 in the Big Sky.</p>",
+    src: "Source: GoPoly.com box score and recap" },
+  { kind: "home", game: "nau", fans: 6234, prev: [2024, 6231], title: "Senior Day",
+    body: "<p>The last home game of the season drew 6,234 fans, the smallest crowd of 2026. Bo Kelly started at quarterback and Jaden Green returned, and Cal Poly showed some fight early, tying the game 7-7. No. 6 Northern Arizona led 24-7 at halftime and pulled away to win 38-10.</p><p>There was no student section again. The loss dropped the Mustangs to 4-7 and 3-5 in the Big Sky and locked in a losing season.</p>",
+    src: "Source: GoPoly.com box score and recap" },
+];
+
+const SEASON_AVG = [
+  ["2015", 8392], ["2016", 7571], ["2017", 7520], ["2018", 6529], ["2019", 6563],
+  ["2021", 7952], ["2022", 6772], ["2023", 7392], ["2024", 7445], ["2025", 8450], ["2026", 8896]
+];
+/* Final margins (Cal Poly points minus opponent points), from GoPoly.com season schedules */
+const MARGINS = {
+  2022: [["Sept. 1", "at Fresno State", "L 7-35"], ["Sept. 10", "San Diego", "W 28-27", 6782], ["Sept. 17", "at South Dakota", "L 21-38"], ["Oct. 1", "Sacramento State", "L 21-49", 8184], ["Oct. 8", "at Northern Arizona", "L 29-31"], ["Oct. 15", "at Idaho State", "L 31-40"], ["Oct. 22", "Eastern Washington", "L 10-17", 8357], ["Oct. 29", "at UC Davis", "L 17-59"], ["Nov. 5", "at Montana", "L 0-57"], ["Nov. 12", "Montana State", "L 28-72", 5369], ["Nov. 19", "Portland State", "W 49-42", 5168]],
+  2023: [["Sept. 2", "San Diego", "W 27-10", 6249], ["Sept. 9", "at San Jose State", "L 3-59"], ["Sept. 16", "Lincoln", "W 41-20", 9238], ["Sept. 23", "at Portland State", "L 21-59"], ["Sept. 30", "UC Davis", "L 13-31", 8744], ["Oct. 7", "Idaho", "L 14-42", 6028], ["Oct. 14", "at Montana State", "L 19-59"], ["Oct. 21", "Northern Colorado", "W 24-17", 9263], ["Nov. 4", "at Eastern Washington", "L 13-48"], ["Nov. 11", "at Sacramento State", "L 30-41"], ["Nov. 18", "Weber State", "L 21-48", 4829]],
+  2024: [["Aug. 31", "at San Diego", "L 21-27"], ["Sept. 7", "at Stanford", "L 7-41"], ["Sept. 14", "Western Oregon", "W 31-14", 7728], ["Sept. 28", "at Northern Colorado", "W 28-7"], ["Oct. 5", "Idaho State", "L 38-41", 8429], ["Oct. 12", "at UC Davis", "L 10-56"], ["Oct. 19", "at Idaho", "L 29-34"], ["Nov. 2", "Montana", "L 7-42", 10095], ["Nov. 9", "Northern Arizona", "L 14-31", 6231], ["Nov. 16", "Sacramento State", "W 26-23", 4742], ["Nov. 23", "at Weber State", "L 17-28"]],
+  2025: [["Aug. 30", "at San Diego", "W 41-17"], ["Sept. 6", "at Utah", "L 9-63"], ["Sept. 13", "Western Oregon", "W 56-7", 11075], ["Sept. 20", "at Stephen F. Austin", "L 17-35"], ["Sept. 27", "at Sacramento State", "W 32-24"], ["Oct. 4", "UC Davis", "L 27-34", 10006], ["Oct. 11", "at Montana", "L 9-28"], ["Oct. 25", "Montana State", "L 17-34", 6403], ["Nov. 1", "Portland State", "L 35-40", 8035], ["Nov. 8", "at Idaho State", "L 17-27"], ["Nov. 15", "at Northern Arizona", "L 27-35"], ["Nov. 22", "Eastern Washington", "W 43-34", 6732]]
+};
+/* Most recent meeting before 2026 for each 2026 opponent with one since 2022 */
+/* Kickoff hour (24h) and opponent's FCS rank at kickoff (0 = unranked) for each home game, in schedule order.
+   Source: GoPoly.com schedules. The 2022 schedule lists no rankings. */
+const HOME_META = {
+  2022: [[14, 0], [17, 0], [17, 0], [17, 0], [17, 0]],
+  2023: [[15, 0], [17, 0], [17, 20], [17, 3], [17, 0], [17, 0]],
+  2024: [[17, 0], [17, 0], [14, 8], [17, 0], [14, 0]],
+  2025: [[17, 0], [17, 7], [17, 5], [14, 0], [14, 0]],
+  2026: [[19, 0], [17, 0], [17, 0], [17, 0], [14, 0], [14, 6]]
+};
+/* ===== End story data ===== */
+
+(function () {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wide = window.matchMedia("(min-width: 900px)");
+  const byId = Object.fromEntries(SCHEDULE.map(g => [g.id, g]));
+  const fmt = n => n.toLocaleString("en-US");
+
+  function leadFor(s) {
+    const g = byId[s.game];
+    return `${g.date}, vs. ${g.opp}.`;
+  }
+  function stepHTML(s) {
+    const body = s.body.replace("<p>", `<p><strong>${leadFor(s)}</strong> `);
+    const g = s.game ? byId[s.game] : null;
+    const at = SCHEDULE.indexOf(g);
+    const lastHome = SCHEDULE.slice(0, at).map(x => x.home).lastIndexOf(true);
+    const road = SCHEDULE.slice(lastHome + 1, at).filter(x => !x.home && x.result);
+    const roadLine = road.length ? `<p class="road">On the road since the last home game: ${road.map(x => `${x.result === "W" ? "won" : "lost"} ${x.opp} ${x.score}`).join("; ")}.</p>` : "";
+    const prev = s.prev ? `<p class="prev">Last time ${g.opp.replace(/^No\. \d+ /, "")} played at Spanos, in ${s.prev[0]}: ${fmt(s.prev[1])} fans. This time: ${fmt(s.fans)}, ${fmt(s.fans - s.prev[1])} more.</p>` : "";
+    return `<h3>${s.title}</h3>${roadLine}${body}${prev}${s.src ? `<p class="src">${s.src}</p>` : ""}`;
+  }
+
+  /* Steps */
+  const stepsEl = document.getElementById("steps");
+  const stepEls = STEPS.map((s, i) => {
+    const el = document.createElement("article");
+    el.className = "step";
+    el.dataset.index = i;
+    el.innerHTML = stepHTML(s);
+    stepsEl.appendChild(el);
+    return el;
+  });
+
+  /* Schedule strip: tap a game to jump to it */
+  const strip = document.getElementById("strip");
+  SCHEDULE.filter(g => g.home).forEach(g => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (g.result ? " " + g.result : "");
+    b.dataset.game = g.id;
+    b.textContent = g.short;
+    b.setAttribute("aria-label", `${g.date} ${g.opp}${g.score ? ", " + (g.result === "W" ? "won " : "lost ") + g.score : ", upcoming"}`);
+    const idx = STEPS.findIndex(s => s.game === g.id);
+    if (idx < 0) b.disabled = true;
+    else b.addEventListener("click", () => {
+      const top = stepEls[idx].getBoundingClientRect().top + window.scrollY - window.innerHeight * (wide.matches ? 0.35 : 0.1);
+      window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+    strip.appendChild(b);
+  });
+
+  /* Fixtures */
+  const fixtures = document.getElementById("fixtures");
+  SCHEDULE.filter(g => !g.result).forEach((g, i) => {
+    const r = document.createElement("div");
+    r.className = "fixture rise" + (g.home ? " home" : "");
+    r.style.setProperty("--d", `${i * 70}ms`);
+    r.innerHTML = `<div class="d">${g.date}</div><div class="what"><div class="o">${g.opp}</div><div class="t">${g.home ? "Home at Spanos Stadium" : "Away"}, ${g.time}${g.note ? (g.time.endsWith(".") ? " " : ". ") + g.note : ""}</div></div>`;
+    fixtures.appendChild(r);
+  });
+
+  /* Season bars */
+  const bars = document.getElementById("bars");
+  const maxV = CAPACITY * 1.04;
+  SEASON_AVG.forEach(([yr, v], i) => {
+    const row = document.createElement("div");
+    row.className = "bar-row" + (i === SEASON_AVG.length - 1 ? " cur" : "");
+    row.innerHTML = `<div class="yr">${yr}</div><div class="track"><div class="fill" style="width:${(v / maxV * 100).toFixed(1)}%; transition-delay:${i * 45}ms"></div></div><div class="v">${fmt(v)}<span class="pct">${Math.round(v / CAPACITY * 100)}%</span></div>`;
+    bars.appendChild(row);
+  });
+  const cap = document.createElement("div");
+  cap.className = "cap";
+  cap.style.left = `calc(3.75rem + (100% - 11.5rem) * ${(CAPACITY / maxV).toFixed(4)})`;
+  cap.innerHTML = "<span>Capacity 11,075</span>";
+  bars.appendChild(cap);
+
+  /* Margin chart */
+  const LIM = 60;
+  const marginOf = r => { const [a, b] = r.slice(2).split("-").map(Number); return a - b; };
+  const seasons = Object.entries(MARGINS).map(([yr, games]) => [yr, games.map(([d, o, r, a]) => ({ d, o, r, a, m: marginOf(r) }))]);
+  seasons.push(["2026", SCHEDULE.filter(g => g.result).map(g => ({ d: g.date, o: g.home ? g.opp.replace(/^No\. \d+ /, "") : g.opp, a: (STEPS.find(s => s.game === g.id) || {}).fans, r: `${g.result} ${g.score.replace(/ \(.*\)/, "")}`, m: marginOf(`${g.result} ${g.score.replace(/ \(.*\)/, "")}`) }))]);
+  /* Home crowds with kickoff time, opponent rank and record going in */
+  const homes = [];
+  seasons.forEach(([yr, games]) => {
+    let w = 0, l = 0, h = 0;
+    games.forEach(g => {
+      if (g.a) {
+        const [hour, rank] = HOME_META[yr][h++];
+        homes.push({ yr, d: g.d, o: g.o, a: g.a, hour, rank, w, l, r: g.r });
+      }
+      g.m > 0 ? w++ : l++;
+    });
+  });
+  const K_LO = 4000, K_HI = 12000;
+  const seasonYears = [...new Set(homes.map(g => g.yr))];
+  const gamesOf = yr => homes.filter(g => g.yr === yr);
+  /* Smallest crowd, biggest crowd and average by season */
+  const rangeEl = document.getElementById("range");
+  const rgPct = v => ((v - K_LO) / (K_HI - K_LO) * 100).toFixed(2);
+  rangeEl.innerHTML = seasonYears.map(yr => {
+    const crowds = gamesOf(yr).map(g => g.a);
+    const lo = Math.min(...crowds), hi = Math.max(...crowds), avg = Math.round(crowds.reduce((t, v) => t + v, 0) / crowds.length);
+    return `<div class="rg-row${yr === "2026" ? " cur" : ""}"><b>${yr}</b><div class="rg-t"><div class="rg-b" style="left:${rgPct(lo)}%; width:${(rgPct(hi) - rgPct(lo)).toFixed(2)}%"></div><div class="rg-a" style="left:${rgPct(avg)}%"></div><div class="rg-c" style="left:${rgPct(CAPACITY)}%"></div></div><span>${fmt(lo)} to ${fmt(hi)}, average ${fmt(avg)}</span></div>`;
+  }).join("");
+
+  /* Seat map */
+  const canvas = document.getElementById("seats");
+  const stage = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const TOTAL = Math.round(CAPACITY / FANS_PER_DOT);
+  const HOME_SHARE = 0.58;
+  let seats = [], overflowSpots = [], field = null, dotR = 2;
+  let shown = 0, target = 0, overShown = 0, overTarget = 0, dim = false, anim = null, prevDots = 0;
+
+  function rng(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+
+  function cellSize(w, h, count) {
+    let s = Math.sqrt((w * h) / count);
+    for (let k = 0; k < 300; k++) {
+      const cols = Math.max(1, Math.floor(w / s));
+      if (Math.ceil(count / cols) * s <= h) break;
+      s *= 0.98;
+    }
+    return s;
+  }
+
+  function layout() {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    if (!W || !H) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const fw = W * 0.7, fh = Math.max(34, H * 0.22);
+    const fx = (W - fw) / 2, fy = H * 0.5 - fh / 2;
+    field = { x: fx, y: fy, w: fw, h: fh };
+    const sx = W * 0.02, sw = W * 0.96, gap = Math.max(5, H * 0.025);
+    const homeN = Math.round(TOTAL * HOME_SHARE), awayN = TOTAL - homeN;
+    const s = Math.min(cellSize(sw, fy - gap - 2, homeN), cellSize(sw, H - (fy + fh + gap) - 2, awayN));
+    dotR = Math.max(1, s * 0.36);
+    const rand = rng(1857);
+    seats = [];
+    function place(n, edgeY, below) {
+      const cols = Math.max(1, Math.floor(sw / s));
+      const rows = Math.ceil(n / cols);
+      const x0 = sx + (sw - cols * s) / 2 + s / 2;
+      for (let i = 0; i < n; i++) {
+        const r = Math.floor(i / cols), c = i % cols;
+        const y = below ? edgeY + gap + s / 2 + r * s : edgeY - gap - s / 2 - r * s;
+        const x = x0 + c * s;
+        seats.push({ x, y, w: r / rows + (Math.abs(x - W / 2) / W) * 0.5 + rand() * 0.55 });
+      }
+    }
+    place(homeN, fy, false);
+    place(awayN, fy + fh, true);
+    seats.sort((a, b) => a.w - b.w);
+
+    overflowSpots = [];
+    for (let i = 0; i < 40; i++) {
+      const left = i % 2 === 0;
+      const col = Math.floor(i / 2) % 2, row = Math.floor(i / 4);
+      overflowSpots.push({ x: left ? fx - s * (1 + col) : fx + fw + s * (1 + col), y: fy + s / 2 + row * s });
+    }
+    draw();
+  }
+
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  /* Cal Poly "CP" logo painted at midfield, as on the real turf */
+  const logo = new Image();
+  logo.onload = () => draw();
+  logo.src = "assets/cal-poly-cp.svg";
+
+  function drawField() {
+    const { x, y, w, h } = field;
+    const end = w / 12;
+    ctx.fillStyle = css("--turf"); ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = css("--turf-end"); ctx.fillRect(x, y, end, h); ctx.fillRect(x + w - end, y, end, h);
+    ctx.strokeStyle = css("--turf-line"); ctx.lineWidth = 1.5;
+    for (let i = 0; i <= 10; i++) {
+      const lx = Math.round(x + end + ((w - 2 * end) * i) / 10) + 0.5;
+      ctx.globalAlpha = i === 5 ? 0.95 : 0.6;
+      ctx.beginPath(); ctx.moveTo(lx, y + 3); ctx.lineTo(lx, y + h - 3); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    if (logo.complete && logo.naturalWidth) {
+      const lh = h * 0.66, lw = lh * (246 / 240.37);
+      ctx.drawImage(logo, x + w / 2 - lw / 2, y + h / 2 - lh / 2, lw, lh);
+    }
+  }
+
+  function draw() {
+    if (!field) return;
+    ctx.clearRect(0, 0, stage.clientWidth, stage.clientHeight);
+    drawField();
+    const cEmpty = css("--seat-empty"), cFull = css("--seat-full"), cOver = css("--seat-over"), cPrev = css("--seat-prev");
+    ctx.globalAlpha = dim ? 0.5 : 1;
+    const n = Math.round(shown);
+    for (let i = 0; i < seats.length; i++) {
+      ctx.fillStyle = i < n ? (i < prevDots ? cPrev : cFull) : cEmpty;
+      ctx.beginPath(); ctx.arc(seats[i].x, seats[i].y, dotR, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = cOver;
+    const o = Math.min(Math.round(overShown), overflowSpots.length);
+    for (let i = 0; i < o; i++) {
+      ctx.beginPath(); ctx.arc(overflowSpots[i].x, overflowSpots[i].y, dotR * 1.1, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  const countEl = document.getElementById("count"), countLabel = document.getElementById("countLabel");
+  let shownFans = 0, targetFans = 0;
+  function animateTo(fans) {
+    const dots = Math.round(fans / FANS_PER_DOT);
+    target = Math.min(dots, TOTAL);
+    overTarget = Math.max(0, dots - TOTAL);
+    targetFans = fans;
+    if (anim) cancelAnimationFrame(anim);
+    if (reduceMotion) {
+      shown = target; overShown = overTarget; shownFans = targetFans;
+      countEl.textContent = fmt(shownFans); draw(); return;
+    }
+    const s0 = shown, o0 = overShown, f0 = shownFans, t0 = performance.now(), D = 1100;
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const tick = now => {
+      const t = Math.min(1, (now - t0) / D), e = ease(t);
+      shown = s0 + (target - s0) * e;
+      overShown = o0 + (overTarget - o0) * Math.max(0, (t - 0.6) / 0.4);
+      shownFans = Math.round(f0 + (targetFans - f0) * e);
+      countEl.textContent = fmt(shownFans);
+      draw();
+      if (t < 1) anim = requestAnimationFrame(tick);
+    };
+    anim = requestAnimationFrame(tick);
+  }
+
+  const oppEl = document.getElementById("opp"), resEl = document.getElementById("res"), panel = document.getElementById("panel");
+  let current = -1;
+  /* Record tracker: W-L and a running line of games above or below .500, revealed one game at a time */
+  const recLine = document.getElementById("recLine");
+  const playedGames = SCHEDULE.filter(g => g.result);
+  const homeGames = playedGames.filter(g => g.home);
+  const REC_MARGIN = { y: 8, left: 34, right: 8 };
+  const netThrough = g => playedGames.slice(0, playedGames.indexOf(g) + 1).reduce((t, x) => t + (x.result === "W" ? 1 : -1), 0);
+  const netAtHome = [0, ...homeGames.map(netThrough)];
+  const netMax = Math.max(...netAtHome), netMin = Math.min(...netAtHome);
+  let shownGames = 0;
+
+  const homeIndexAt = i => homeGames.indexOf(byId[STEPS[i].game]) + 1;
+  function recordThrough(g) {
+    const games = playedGames.slice(0, playedGames.indexOf(g) + 1);
+    const tally = list => `${list.filter(x => x.result === "W").length}-${list.filter(x => x.result === "L").length}`;
+    return { all: tally(games), conf: tally(games.filter(x => !NON_CONFERENCE.includes(x.id))) };
+  }
+  function drawRecord(n, grew) {
+    const w = recLine.clientWidth, h = recLine.clientHeight;
+    if (!w || !h) return;
+    const x = k => REC_MARGIN.left + k / homeGames.length * (w - REC_MARGIN.left - REC_MARGIN.right);
+    const y = v => REC_MARGIN.y + (netMax - v) / (netMax - netMin) * (h - 2 * REC_MARGIN.y);
+    const pts = netAtHome.slice(0, n + 1).map((v, k) => `${x(k).toFixed(1)},${y(v).toFixed(1)}`);
+    const settled = grew ? pts.slice(0, -1) : pts;
+    const todo = homeGames.map((g, k) => k + 1).filter(k => k > n).map(k => `<circle class="todo" cx="${x(k)}" cy="${y(0)}" r="2.5"/>`).join("");
+    const dots = homeGames.slice(0, n).map((g, k) => g.result === "W"
+      ? `<circle class="w" cx="${x(k + 1)}" cy="${y(netAtHome[k + 1])}" r="5"/>`
+      : `<circle class="l" cx="${x(k + 1)}" cy="${y(netAtHome[k + 1])}" r="4"/>`).join("");
+    recLine.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    recLine.innerHTML = `<line class="zero" x1="${REC_MARGIN.left}" x2="${w - REC_MARGIN.right}" y1="${y(0)}" y2="${y(0)}"/><text x="0" y="${y(0) + 4}">.500</text>${todo}`
+      + (settled.length > 1 ? `<polyline class="run" points="${settled.join(" ")}"/>` : "")
+      + (grew && n > 0 ? `<polyline class="run new" pathLength="1" points="${pts.slice(-2).join(" ")}"/>` : "")
+      + dots;
+  }
+  function updateRecord(i) {
+    const rec = recordThrough(byId[STEPS[i].game]);
+    const n = homeIndexAt(i);
+    document.getElementById("recNum").textContent = rec.all;
+    document.getElementById("recConf").textContent = `${rec.conf} Big Sky`;
+    drawRecord(n, n === shownGames + 1);
+    shownGames = n;
+  }
+  window.addEventListener("resize", () => drawRecord(shownGames, false));
+
+  function activate(i) {
+    if (i === current) return;
+    current = i;
+    const s = STEPS[i];
+    stepEls.forEach((el, k) => el.classList.toggle("active", k === i));
+    panel.innerHTML = stepHTML(s);
+    panel.scrollTop = 0;
+    if (!reduceMotion) { panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap"); }
+    const g = s.game ? byId[s.game] : null;
+    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("now", !!g && c.dataset.game === g.id));
+    prevDots = s.prev ? Math.round(s.prev[1] / FANS_PER_DOT) : 0;
+    oppEl.textContent = g.opp;
+    resEl.innerHTML = `${g.date}. <span class="${g.result}">${g.result === "W" ? "Win" : "Loss"}</span> ${g.score}`;
+    const fans = s.fans;
+    countEl.classList.toggle("over", fans > CAPACITY);
+    countLabel.textContent = (fans > CAPACITY ? `fans, ${fmt(fans - CAPACITY)} over capacity` : "fans in the stands") + (s.prev ? `. ${s.prev[0]} vs. this team: ${fmt(s.prev[1])}` : "");
+    animateTo(fans);
+    updateRecord(i);
+  }
+
+  /* Pick the step whose top has passed the trigger line. Scroll-driven, so fast scrolls and jumps never skip a step. */
+  function pick() {
+    const line = window.innerHeight * (wide.matches ? 0.55 : 0.5);
+    let idx = 0;
+    for (let i = 0; i < stepEls.length; i++) if (stepEls[i].getBoundingClientRect().top < line) idx = i;
+    activate(idx);
+  }
+
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { pick(); ticking = false; });
+  }, { passive: true });
+
+  layout();
+  pick();
+  let rt;
+  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { layout(); pick(); }, 80); }).observe(stage);
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  /* Record crowd counts up the first time it comes into view */
+  const bigNum = document.getElementById("bigNum");
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const target = Number(bigNum.dataset.to), COUNT_MS = 1800;
+    new IntersectionObserver(([e], obs) => {
+      if (!e.isIntersecting) return;
+      obs.disconnect();
+      const t0 = performance.now();
+      const tick = now => {
+        const t = Math.min((now - t0) / COUNT_MS, 1);
+        bigNum.textContent = fmt(Math.round(target * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      bigNum.textContent = "0";
+      requestAnimationFrame(tick);
+    }, { threshold: 0.5 }).observe(bigNum);
+  }
+
+  /* Entrances: only elements still below the fold get the starting offset */
+  const risers = [...document.querySelectorAll(".rise")];
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const below = el => el.getBoundingClientRect().top > window.innerHeight * 0.92;
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("wait"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    risers.forEach(el => { if (below(el)) { el.classList.add("wait"); io.observe(el); } });
+    if (below(bars)) { bars.classList.add("wait"); io.observe(bars); }
+    risers.slice(0, 4).filter(el => !below(el)).forEach(el => {
+      el.classList.add("wait");
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("wait")));
+    });
+  }
+
+  /* The interview loop plays only while on screen, and never under reduced motion */
+  const loop = document.getElementById("loop");
+  if (loop && !reduceMotion && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) loop.play().catch(() => {}); else loop.pause(); }, { threshold: 0.25 }).observe(loop);
+  }
+
+  /* Mock post: like count climbs to the real number, then the heart pops */
+  const igLikes = document.getElementById("igLikes");
+  if (igLikes && !reduceMotion && "IntersectionObserver" in window) {
+    const likesTo = Number(igLikes.dataset.to), LIKES_MS = 1600;
+    const heart = document.querySelector(".ig-heart");
+    igLikes.textContent = "0";
+    const likesObs = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      likesObs.disconnect();
+      const t0 = performance.now();
+      const tick = now => {
+        const t = Math.min(1, (now - t0) / LIKES_MS);
+        igLikes.textContent = fmt(Math.round(likesTo * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(tick); else heart.classList.add("beat");
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.6 });
+    likesObs.observe(igLikes);
+  }
+
+  /* The Idaho reel autoplays muted whenever it scrolls into view and pauses when it leaves; tapping the video pauses or resumes it */
+  const reel = document.getElementById("reel"), reelSound = document.getElementById("reelSound");
+  if (reel) {
+    reel.muted = true;
+    reel.defaultMuted = true;
+    let reelHeld = false;
+    const reelPlay = () => { if (!reelHeld) reel.play().catch(() => {}); };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) reelPlay(); else reel.pause(); }, { threshold: 0.3 }).observe(reel);
+    } else {
+      reelPlay();
+    }
+    reel.addEventListener("click", () => {
+      reelHeld = !reel.paused;
+      if (reelHeld) reel.pause(); else reel.play().catch(() => {});
+    });
+    reelSound.addEventListener("click", () => {
+      reel.muted = !reel.muted;
+      reelSound.textContent = reel.muted ? "Sound on" : "Sound off";
+      reelSound.setAttribute("aria-pressed", String(!reel.muted));
+      reelHeld = false;
+      reelPlay();
+    });
+  }
+})();
+</script>
+
+</html>
