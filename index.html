@@ -113,7 +113,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
   display: grid; grid-template-rows: auto minmax(120px, 1fr) auto auto; gap: 0.6rem; padding-block: 0.9rem 1rem;
 }
 .board { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 1rem; }
-.count { font-family: var(--display); font-weight: 600; font-size: clamp(3rem, 10vw, 6rem); line-height: 0.84; letter-spacing: -0.02em; }
+.count { font-family: var(--display); font-weight: 600; font-size: clamp(3rem, 10vw, 6rem); line-height: 0.84; letter-spacing: -0.02em; padding-bottom: 0.2em; }
 .count.over { color: var(--gold-text); }
 .count-label { font-family: var(--meta); font-size: 0.9375rem; color: var(--muted); margin-top: 0.2rem; }
 .game { text-align: right; min-width: 0; }
@@ -202,8 +202,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 .pre h2 { font-family: var(--display); font-weight: 600; font-size: 2rem; line-height: 1.1; margin: 0; }
 .pre p { margin: 0; }
 .pre blockquote { margin: 0; padding-left: 0.9rem; border-left: 3px solid var(--seat-over); font-style: italic; }
-.pre-go { font-weight: 700; max-width: 38rem; }
-@media (min-width: 900px) { .pre { grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; } .pre-go { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .pre { grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; } }
 
 /* Season lines, ceiling and floor, attention */
 .rg { display: grid; gap: 0.8rem; }
@@ -261,16 +260,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 .quote cite { display: block; margin-top: 0.9rem; font-style: normal; font-family: var(--meta); font-size: 1rem; }
 @media (min-width: 800px) { .quote { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; padding-block: 9rem; } .quote blockquote { font-size: 2.25rem; } }
 
-/* Rest of the season */
+/* Season finale */
 .next { max-width: 84rem; margin-inline: auto; padding-block: 6rem; display: grid; gap: 1.5rem; }
-.fixtures { display: grid; gap: 4px; }
-.fixture { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; padding: 0.9rem 1rem; background: var(--tint); align-items: baseline; }
-.fixture .what { display: grid; gap: 0.3rem; min-width: 0; }
-.fixture.home { background: var(--card-on); }
-.fixture .d { font-family: var(--meta); font-size: 0.9375rem; color: var(--muted); }
-.fixture .o { font-family: var(--display); font-weight: 600; font-size: 1.75rem; line-height: 1.1; }
-.fixture .t { font-family: var(--meta); font-size: 0.9375rem; color: var(--muted); }
-.fixture.home .o { color: var(--green); }
+.finale { display: grid; gap: 1.25rem; max-width: 38rem; align-content: start; }
+.finale p { margin: 0; }
+.finale blockquote { margin: 0; padding-left: 0.9rem; border-left: 3px solid var(--seat-over); font-style: italic; }
+.finale cite { display: block; margin-top: 0.5rem; font-family: var(--meta); font-style: normal; font-size: 0.9375rem; color: var(--muted); }
 @media (min-width: 900px) { .next { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem; padding-block: 9rem; } }
 
 /* Close */
@@ -290,7 +285,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 }
 </style>
 
-<nav class="masthead" data-ui aria-label="Section"><div class="mast-in"><span class="sec">Sports<i>Cal Poly Football</i></span><span class="date">Special report · Nov. 9, 2026</span></div></nav>
+<nav class="masthead" data-ui aria-label="Section"><div class="mast-in"><span class="sec">Sports<i>Cal Poly Football</i></span><span class="date">Special report · Dec. 7, 2026</span></div></nav>
 
 <header class="cover">
   <img id="heroImg" class="cover-img" src="img/establishing.jpg" alt="Cal Poly players gather on the sideline beneath the scoreboard at Spanos Stadium as fans fill the stands at dusk." width="2000" height="1333">
@@ -369,7 +364,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
       <blockquote class="rise">“We're together all the time. … It's a big space for us to just be a family.”</blockquote>
       <p class="small rise">Anthony Grigsby Jr., interview by Amanda Avila.</p>
     </article>
-    <p class="pre-go rise">From 2015 through 2025, Cal Poly never averaged more than 8,450 fans a game in a stadium built for 11,075. Below, each dot is 10 people. Scroll and watch the seats fill, game by game.</p>
   </div>
 </section>
 
@@ -446,10 +440,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 <section class="wrap">
   <div class="next">
     <div class="intro">
-      <h2 class="rise">One game left</h2>
-      <p class="rise" style="--d:80ms">The home schedule is over. One game remains, at rival UC Davis on Nov. 21.</p>
+      <h2 class="rise">One last shootout</h2>
+      <p class="rise" style="--d:80ms">After a week off, Cal Poly closed the season on Nov. 21 at No. 23 UC Davis in the Battle for the Golden Horseshoe. In his last game, fifth-year quarterback Bo Kelly threw for a career-high 310 yards, and the defense forced three turnovers that led to 21 points.</p>
+      <p class="rise" style="--d:120ms">Down by one with a minute left, Kelly found Fidel Pitts for 44 yards on fourth down. On the next play, UC Davis intercepted the ball and held on to win 44-43. The Mustangs finished 4-8 and 3-6 in the Big Sky, with five straight losses.</p>
     </div>
-    <div class="fixtures" id="fixtures"></div>
+    <div class="finale">
+      <p class="rise">The record says the turnaround hasn't happened yet. The stands tell a different story. Cal Poly averaged 8,896 fans a home game in 2026, more than in any season from 2015 through 2025.</p>
+      <blockquote class="rise">“Leadership top down has a huge plan going forward of how we utilize things like the Madden Center, how we're going to maximize our efforts in the transfer portal, but also building kids up to be top performers when they're already here. So the future looks super bright.”<cite>Weston Wheatley, brother of senior receiver Brooks Wheatley</cite></blockquote>
+      <p class="rise">It takes more than one season to turn around a program that has been sinking for years. But there is reason to believe the first step has been taken.</p>
+    </div>
   </div>
 </section>
 
@@ -483,7 +482,7 @@ const SCHEDULE = [
   { id: "utt",   short: "UTU", date: "Oct. 24", opp: "Utah Tech", home: true, result: "L", score: "26-43" },
   { id: "msu",   short: "MSU", date: "Oct. 31", opp: "at No. 3 Montana State", home: false, result: "L", score: "7-61" },
   { id: "nau",   short: "NAU", date: "Nov. 7", opp: "No. 6 Northern Arizona", home: true, result: "L", score: "10-38" },
-  { id: "ucd",   short: "UCD", date: "Nov. 21", opp: "at UC Davis", home: false, time: "1 p.m." }
+  { id: "ucd",   short: "UCD", date: "Nov. 21", opp: "at No. 23 UC Davis", home: false, result: "L", score: "43-44" }
 ];
 
 /* Home games only; road results are listed inside each step. The date opens each step's first sentence. */
@@ -575,16 +574,6 @@ const HOME_META = {
       window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
     });
     strip.appendChild(b);
-  });
-
-  /* Fixtures */
-  const fixtures = document.getElementById("fixtures");
-  SCHEDULE.filter(g => !g.result).forEach((g, i) => {
-    const r = document.createElement("div");
-    r.className = "fixture rise" + (g.home ? " home" : "");
-    r.style.setProperty("--d", `${i * 70}ms`);
-    r.innerHTML = `<div class="d">${g.date}</div><div class="what"><div class="o">${g.opp}</div><div class="t">${g.home ? "Home at Spanos Stadium" : "Away"}, ${g.time}${g.note ? (g.time.endsWith(".") ? " " : ". ") + g.note : ""}</div></div>`;
-    fixtures.appendChild(r);
   });
 
   /* Margin chart */
