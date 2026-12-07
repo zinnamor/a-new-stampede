@@ -152,7 +152,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 .step p, .panel p { margin: 0; }
 .step blockquote, .panel blockquote { margin: 0; padding-left: 0.9rem; border-left: 3px solid var(--seat-over); font-style: italic; }
 .prev { font-weight: 600; }
-.road { font-family: var(--meta); font-size: 0.9375rem; color: var(--muted); }
+.road-h { font-family: var(--meta); font-size: 0.9375rem; font-weight: 700; color: var(--muted); margin: 1.5rem 0 0; }
 .src { font-family: var(--meta); font-size: 0.9375rem; color: var(--muted); }
 .panel p, .panel blockquote { font-size: 1rem; line-height: 1.5; max-width: 62ch; }
 .panel .src { font-size: 0.9375rem; }
@@ -262,6 +262,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 .next { max-width: 84rem; margin-inline: auto; padding-block: 6rem; display: grid; gap: 1.5rem; }
 .finale { display: grid; gap: 1.25rem; max-width: 38rem; align-content: start; }
 .finale p { margin: 0; }
+.finale h2 { font-family: var(--display); font-weight: 600; font-size: 2.25rem; line-height: 1.08; margin: 0; padding-bottom: 0.6rem; border-bottom: 2px solid var(--rule); }
 .finale blockquote { margin: 0; padding-left: 0.9rem; border-left: 3px solid var(--seat-over); font-style: italic; }
 .finale cite { display: block; margin-top: 0.5rem; font-family: var(--meta); font-style: normal; font-size: 0.9375rem; color: var(--muted); }
 @media (min-width: 900px) { .next { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem; padding-block: 9rem; } }
@@ -297,8 +298,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 
 <section class="wrap">
   <div class="lede">
-      <p class="lead rise">With 9 seconds left, Cal Poly quarterback Anthony Grigsby Jr. threw a 34-yard touchdown pass to lift the Mustangs to a 38-34 season-opening victory against Idaho.</p>
-      <p class="rise">A record number of fans flooded the field.</p>
+      <p class="lead rise">Before Cal Poly quarterback Anthony Grigsby Jr. threw the game-winning 34-yard touchdown pass in the final 10 seconds of the Mustangs’ season opener, something different was already taking place.</p>
+      <p class="rise">After nine consecutive losing seasons, a record-breaking 11,186 fans had filed in to watch Cal Poly play Idaho on Aug. 28. Even when the Mustangs trailed in the final minutes, the crowd stayed, and somehow got louder.</p>
+      <p class="rise">Both the community and student ends of the stadium roared. A section of a hundred shirtless students swung their shirts overhead. For any loyal Cal Poly fan, it was a moment they had waited nearly a decade to see.</p>
+      <p class="rise">For the first time in a long time, there was hope. And that hope turned into a celebration of fans flooding in the middle of the field after the final whistle.</p>
     <blockquote class="pop rise">“I’ve never seen anything like this before.”<cite>Terry Veal, Cal Poly’s public address announcer of seven years</cite></blockquote>
     <figure class="ig-fig rise" style="--d:120ms">
       <div class="ig" data-ui>
@@ -324,9 +327,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
         <p class="ig-date">August 28, 2026</p>
       </div>
     </figure>
-      <p class="rise">Ten weeks later, that excitement had faded. Cal Poly had lost four straight games, capped by a 38-10 loss to Northern Arizona in its last home game of the season.</p>
-      <p class="rise">But one question lingered: Could Cal Poly become a football school?</p>
-      <p class="rise">Under new head coach Tim Skipper, with the $45 million John Madden Football Center completed and a season-opening victory on national television, the Mustangs gave the community a reason to take a second look at the Cal Poly football program this year.</p>
+      <p class="rise">Ten weeks later, that excitement had faded. Cal Poly had lost four straight games.</p>
+      <p class="rise">But the question lingers: Is there hope for Cal Poly football to change its long-standing perception?</p>
   </div>
 </section>
 
@@ -340,19 +342,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 <section class="wrap">
   <div class="pre">
     <article>
-      <h2 class="rise">A new head coach</h2>
-      <p class="rise">On Dec. 3, 2025, Cal Poly named Tim Skipper the 19th head coach in program history.</p>
-      <p class="rise">All eyes were on Skipper as he took over for Paul Wulff at the helm. In Wulff’s three seasons, the Mustangs won just five Big Sky games. Beau Baldwin’s three-year tenure prior produced just two. Cal Poly hadn’t had a winning season in a decade.</p>
-      <p class="rise">Skipper, a former UCLA interim head coach, was expected to turn things around. Since his introductory press conference, he preached a culture change built around an “expect to win” mentality.</p>
-      <blockquote class="pop rise">“We have a new resilience to this program. We truly believe that every time we go out on the field, we're gonna win.”<cite>Kian Salehi, Cal Poly senior</cite></blockquote>
+      <h2 class="rise">The buildup</h2>
+      <p class="rise">All eyes were on Tim Skipper as he took over for Paul Wulff at the helm. In Wulff’s three seasons, the Mustangs won just five Big Sky games. Beau Baldwin’s three-year tenure prior produced just two. Cal Poly hadn’t had a winning season in a decade.</p>
+      <p class="rise">Skipper, a former UCLA interim head coach, was expected to turn things around. Since his introductory press conference last December, he preached a culture change built around an “expect to win” mentality.</p>
+      <blockquote class="pop rise">“We have a new resilience to this program. We truly believe that every time we go out on the field, we're gonna win.”<cite>Kian Salehi, senior wide receiver</cite></blockquote>
       <p class="rise">Quarterback Anthony Grigsby Jr. remembers what he told Skipper in their first meeting:</p>
       <blockquote class="rise">“Coach, I don't want to be given a spot. I want to earn it.”</blockquote>
     </article>
     <article>
       <h2 class="rise">A home of their own</h2>
-      <p class="rise">The $45 million John Madden Football Center opened beside the stadium on June 6, named for the Hall of Fame coach and broadcaster who played at Cal Poly. The football-only facility gave players a place to eat, train and spend time together, strengthening the locker room culture Skipper wanted to build.</p>
+      <p class="rise">After four years of construction and an additional $15 million investment, the John Madden Football Center finally opened in June. The $45 million football-only facility gave players a place to eat, train and spend time together, strengthening the locker room culture Skipper wanted to build.</p>
       <blockquote class="rise">“We're together all the time. … It's a big space for us to just be a family.”</blockquote>
       <p class="small rise">Anthony Grigsby Jr., interview by Amanda Avila.</p>
+      <p class="rise">And these new changes were on national display during Cal Poly’s conference season-opener against Idaho, which was the program’s first-ever nationally televised game on ESPN’s main channel.</p>
     </article>
   </div>
 </section>
@@ -431,13 +433,26 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
   <div class="next">
     <div class="intro">
       <h2 class="rise">One last shootout</h2>
-      <p class="rise" style="--d:80ms">After a week off, Cal Poly closed the season on Nov. 21 at No. 23 UC Davis in the Battle for the Golden Horseshoe. In his last game, fifth-year quarterback Bo Kelly threw for a career-high 310 yards, and the defense forced three turnovers that led to 21 points.</p>
-      <p class="rise" style="--d:120ms">Down by one with a minute left, Kelly found Fidel Pitts for 44 yards on fourth down. On the next play, UC Davis intercepted the ball and held on to win 44-43. The Mustangs finished 4-8 and 3-6 in the Big Sky, with five straight losses.</p>
+      <p class="rise">After a week off to recover, Cal Poly looked more like the team from the start of the year on the road against UC Davis in the Battle for the Golden Horseshoe.</p>
+      <p class="rise">For his last game, fifth-year Bo Kelly threw an impressive career-high 310 yards. The defense had forced three turnovers that led to 21 points.</p>
+      <p class="rise">The back-and-forth shootout was the dramatic style of play Cal Poly fans had missed seeing.</p>
+      <p class="rise">As the Mustangs were down by one point with a minute remaining, Kelly connected with the returning Fidel Pitts for 44 yards on fourth down, keeping the Mustangs’ comeback hopes alive. But on the next play, UC Davis intercepted the ball and secured the 44-43 win.</p>
+      <p class="rise">The Mustangs finished the season with a 3-6 conference record and a five-game losing streak.</p>
     </div>
     <div class="finale">
-      <p class="rise">The record says the turnaround hasn't happened yet. The stands tell a different story. Cal Poly averaged 8,896 fans a home game in 2026, more than in any season from 2015 through 2025.</p>
-      <blockquote class="rise">“Leadership top down has a huge plan going forward of how we utilize things like the Madden Center, how we're going to maximize our efforts in the transfer portal, but also building kids up to be top performers when they're already here. So the future looks super bright.”<cite>Weston Wheatley, brother of senior receiver Brooks Wheatley</cite></blockquote>
-      <p class="rise">It takes more than one season to turn around a program that has been sinking for years. But there is reason to believe the first step has been taken.</p>
+      <h2 class="rise">So what?</h2>
+      <p class="rise">So did the changes this year lead to a new era of Cal Poly football?</p>
+      <p class="rise">The record suggests otherwise. But look at the sidelines and the fight in each player’s eyes, and a different story appears.</p>
+      <p class="rise">“There's a difference in energy and an emphasis on positive like competitive effort,” said Weston Wheatley, brother of senior receiver Brooks. “I like to see that. I like to see when people are lifting each other up. You notice on the sideline even from the red shirts or people that might be on injured reserve. There's a lot of energy coming from them, which is huge.”</p>
+      <p class="rise">For a decade, Cal Poly football has faced a negative perception. Students called it a “drag” to be required to attend a game during WOW Week. Fans who spent money on season tickets often left early.</p>
+      <p class="rise">But this season, there was a spark of something different.</p>
+      <p class="rise">An average of 8,900 fans showed up to watch the Mustangs play, higher than in any recent year. People wanted to see the change. People believed that Tim Skipper could make it happen.</p>
+      <p class="rise">And they still do.</p>
+      <p class="rise">“Skip's gonna just turn this team around,” Ramstead said during the last home game. “This is the first year you come in here. That's a big change. He's got his own plan, and everybody has to adapt it from last year. So, I was expecting worse, but I mean, they came out better than I expected.”</p>
+      <p class="rise">The plans are in place to keep building on the progress made this season.</p>
+      <blockquote class="rise">“Leadership top down has a huge plan going forward of how we utilize things like the Madden Center, how we're going to maximize our efforts in the transfer portal, but also building kids up to be top performers when they're already here. So the future looks super bright.”<cite>Weston Wheatley</cite></blockquote>
+      <p class="rise">The investments in the coaching staff, facility and marketing efforts were not wasted. It takes more than one season to turn around a program that has been sinking for years.</p>
+      <p class="rise">But there is a reason to believe the first step has been taken.</p>
     </div>
   </div>
 </section>
@@ -464,26 +479,35 @@ const SCHEDULE = [
   { id: "ucd",   short: "UCD", date: "Nov. 21", opp: "at No. 23 UC Davis", home: false, result: "L", score: "43-44" }
 ];
 
-/* Home games only; road results are listed inside each step. The date opens each step's first sentence. */
+/* Amanda Avila's copy for road games, shown after the home game they followed (UC Davis is in the finale) */
+const ROAD_COPY = {
+  "sjsu": "<p>Back-to-back victories kept the momentum going into the next week against FBS opponent San Jose State.</p><p>The 30-20 loss doesn’t reflect the performance and energy from the Mustangs. Even the opposing team’s broadcasters took notice of how hyped Cal Poly’s sideline was and how much fight the team displayed throughout the game.</p><p>“Going up against an FBS opponent, you can just think, ‘Oh, this is just gonna go down as a loss. Let's just see how we can do,’” Salehi said. “There were things not going our way, but we continued to fight throughout the entire game, and it was close. We didn't end up winning in the end, but you could tell that our effort never stood down. I think that's the main difference.”</p>",
+  "ewu": "<p>Another week, another thriller. This time the Mustangs were on the road at Eastern Washington for their second conference game of the season.</p><p>Junior running back Jaden Green became the star of the Mustangs’ offense with 269 rushing yards — second most in a game in program history.</p><p>Trailing with just under three minutes left, the Mustangs drove 70 yards in six plays. Just like the season opener, Grigsby Jr. found Tayvion McCoy for a late touchdown. The 23-yard pass put Cal Poly ahead 31-27 with a minute remaining.</p><p>The Mustangs were now 2-0 in the Big Sky conference.</p>",
+  "isu": "<p>No. 16 Idaho State was a big next test. And as had come to be expected, the Mustangs took it down to the final minute.</p><p>Trailing 24-18 with 101 seconds remaining, Anthony Grigsby Jr., with two rushing touchdowns under his belt, got one last possession. He completed three of his first four passes to bring Cal Poly to the 10-yard line with 56 seconds left.</p><p>Three plays later, Grigsby found junior running back Misa Paiau for a 5-yard touchdown, and Josue Lopez’s extra point put the Mustangs one point ahead.</p><p>The 25-24 victory was the first time Cal Poly had three conference wins since 2018. It put Cal Poly in a four-way tie atop the Big Sky. The place was very unfamiliar to this program.</p><p>But there was a reason to believe.</p>",
+  "unc": "<p>The Mustangs did not look like the same outfit on the road in Week 7.</p><p>Against a Northern Colorado team with just one win on the season, Cal Poly struggled to find its footing. An early turnover and a muffed punt led to Northern Colorado’s two touchdowns in the first half.</p><p>The Bears finished the night with 21 points off Cal Poly’s three turnovers. For a team that had grown accustomed to tight games, the Mustangs never got close as they fell 18-28.</p>",
+  "msu": "<p>No. 3 Montana State dominated Cal Poly from the start on Halloween, scoring in the first 20 seconds and on nearly every drive after.</p><p>Bo Kelly subbed in for Grigsby Jr. before the half and connected with Tayvion McCoy for the Mustangs’ only touchdown. But by then, Montana State had put up 48 points.</p><p>The 7-61 loss was the Mustangs’ biggest blowout in years. The Mustangs now had a losing record and a three-game losing streak.</p>"
+};
+
+/* Home games only; road games follow the home game before them. The date opens each step's first sentence. */
 const STEPS = [
   { kind: "home", game: "idaho", fans: 11186, prev: [2023, 6028], title: "The night Spanos overflowed",
-    body: "<p>The changes were on national display in the season opener, the first nationally televised ESPN game at Mustang Memorial Field in program history.</p><p>The athletics marketing team capitalized on the momentum by hosting the first-ever student tailgate on Chase Lawn, offering free food and, for students 21 and older, free beer. Hours before kickoff, crowds gathered and lines of students stretched outside the stadium.</p><blockquote>“It’s so fun being around so many people. I mean look at this, you've never seen this at Cal Poly before. Like c’mon, this is awesome.”</blockquote><p class=\"src\">Vincent Matesso, senior</p><p>A record crowd of 11,186 packed Alex G. Spanos Stadium, 111 more than its listed capacity. An entire section of shirtless students swung their shirts overhead. Even as the Mustangs were trailing in the final minute, the crowd stayed.</p><p>The last-minute touchdown pass went viral on ESPN’s social media. For the first time in a long time, people were talking about Cal Poly football.</p><blockquote>“The big thing is, everybody got to see what Cal Poly has to offer.”</blockquote><p class=\"src\">Tim Skipper, postgame press conference</p>",
-    src: "Source: GoPoly.com box score, recap and game preview; interviews by Amanda Avila" },
+    body: "<p>The athletics marketing team capitalized on the momentum by hosting the first-ever student tailgate on Chase Lawn, offering free food and, for students 21 and older, free beer. Hours before kickoff, crowds gathered and lines of students stretched outside the stadium.</p><p>“You can tell this school is putting money and effort into doing this, and it brings people like us out here to show out,” senior fraternity member Vincent Matesso said. “It’s so fun being around so many people. I mean look at this, you've never seen this at Cal Poly before.”</p><p>The last-minute touchdown pass against Idaho went viral on ESPN’s social media. Fans in the stands and at local bars shared their reactions.</p><p>“We were part of the section of people with their shirts off,” Matesso said, “and when it happened in front of your face, you're like, ‘Did that actually just happen?’ Then you see it on film later in the day on social media, and you’re just like, ‘That was sweet. I got to see that in person.’ You’ll never forget it.”</p><p>For the first time in a while, students and a new community were talking about Cal Poly football.</p><p>“The big thing is, everybody got to see what Cal Poly has to offer,” Skipper said in the press conference.</p>",
+    src: "Source: GoPoly.com box score; reporting by Amanda Avila" },
   { kind: "home", game: "cwu", fans: 8034, title: "Mustangs Stay Hot",
-    body: "<p>Cal Poly defended its home turf with a 24-17 win over Central Washington, securing back-to-back wins and giving the program its first 2-0 start since 2012. Down 7-0, the Mustangs scored the next 24 points.</p><p>The crowd of 8,034 was the smallest of the season's first four home games.</p>",
-    src: "Source: GoPoly.com box score and recap" },
+    body: "<p>A week later, buzz grew.</p><p>Fewer fans turned out for the second straight home game, with just 8,000 showing up on a Saturday to watch the Mustangs face Division II Central Washington, but another record was broken.</p><p>Cal Poly’s 2-0 start was its best in 14 years. The last time the Mustangs started the season in that fashion, they reached the second round of the NCAA Division I FCS playoffs. The hope was building.</p><p>“The fact that we pulled that game out and won it,” Skipper said, “tells me we’re on the right track.”</p>",
+    src: "Source: GoPoly.com box score; reporting by Amanda Avila" },
   { kind: "home", game: "usd", fans: 10259, prev: [2023, 6249], title: "Homecoming heartbreak",
-    body: "<p>Back in San Luis Obispo for Homecoming, massive tailgate crowds and 10,259 fans set the stage for a nail-biter. Cal Poly climbed back from 35-21, and Grigsby's 10-yard touchdown pass to Fidel Pitts tied it with eight minutes left. San Diego won the nonconference game on Emiliano Salazar's 38-yard field goal with 2 seconds on the clock.</p>",
-    src: "Source: GoPoly.com box score and recap" },
+    body: "<p>Cal Poly’s Homecoming game reflected the growth of the community behind the program. Unlike the season opener, when the school hosted the student tailgate, individual fraternities and clubs organized their own on Chase Lawn.</p><p>“Everyone wants the school to be more of a football school, and I think that culture is just coming together,” senior fraternity member Baden Bunch said. “The students want to be a part of it, so the turnout is showing.”</p><p>With kickoff against the University of San Diego set for 5 p.m. Saturday, students arrived hours early to grab drinks, food and meet with their friends.</p><p>“We didn’t even think about football games our freshman year,” senior fraternity member Trent Malik said. “Now I get something to look forward to on the weekends.”</p><p>Football alumni walking past the student tailgates were surprised to see the younger group.</p><p>“The culture feels different now,” 2019 Cal Poly football alumnus J.J. Koski said. “I would say it’s a little more community and a little more students as a whole.”</p><p>Attendance rose by more than 2,000 from the previous home game, with 10,300 fans filling the stands. Even with a disappointing 14-point deficit in the second half, students were rocking once again with yells and some swinging their shirts off.</p><p>“The atmosphere was amazing,” quarterback Anthony Grigsby Jr. said after the game. “I feel like we have some of the best fans in FCS and some of the best fans in college football in general.”</p><p>The “love” the fans were showing throughout the night sparked momentum as Cal Poly made a comeback to tie the game with eight minutes remaining. However, a last-second field goal from the Toreros sealed the loss.</p><p>“We're gonna have to still stick with our principles,” Skipper said in the press conference. “Don't stray. Don't point fingers. We're gonna come into this room you're sitting in right now, and we're gonna get better from it. And we're gonna go play a ball game on Saturday.”</p>",
+    src: "Source: GoPoly.com box score; reporting by Amanda Avila" },
   { kind: "home", game: "weber", fans: 11186, prev: [2023, 4829], title: "Sold out, again",
-    body: "<p>A second sellout crowd of 11,186 watched another instant classic. Weber State tied the game with a field goal with 55 seconds left, and fans roared as it pushed into double overtime before Weber State punched in the winning score. The loss dropped Cal Poly to 2-1 in the Big Sky, though the crowd's energy never wavered.</p><p>A few days later, Grigsby was not counting losses:</p><blockquote>“Right now we're 3-3, but if you really look at it, we're 0-0.”</blockquote>",
-    src: "Source: GoPoly.com box score and recap; interview by Amanda Avila" },
+    body: "<p>One thing that was undeniable about the Mustangs this season: They kept things interesting. Week after week, their nail-biter games gave fans something they hadn’t seen in a long time.</p><p>Leigh-Ann and Joe Farley have been season-ticket holders since 2006, and were some of the first people to start tailgating when it was permitted.</p><p>“We always, unfortunately, would leave at halftime because it just wasn't as much fun,” Leigh-Ann Farley said. “We're staying for the whole game. It's so fun. We used to know everybody that played, but we don't anymore. And we still come, and we're staying for the whole game now. The excitement in the sidelines. The excitement in the stands. It’s all changed.”</p><p>For the first time in a long time, the community tickets sold out before the game even started. A stadium capacity of 11,186 fans, the exact number of the season-opener, showed their support during Family Weekend.</p><p>“Today sold out, and we have eight season tickets that we own, and I had to get a couple more for friends that wanted to come in from out of town to see the game,” Farley said.</p><p>As newcomers traveled to watch this team, Cal Poly put on a show. The back and forth swings of momentum led to overtime, the Mustangs’ first since 2019.</p><p>The crowd roared as Green rushed into the end zone to give Cal Poly the lead in the first overtime, but Weber State answered with a touchdown of its own.</p><p>In double overtime, a questionable roughing the passer call against Cal Poly gave Weber State a first down, leading to a touchdown and a two-point conversion. The Mustangs were stopped and lost 42-34, now 2-1 in the conference.</p><p>“We feel the support,” Skipper said. “We’ll get better. We’ll learn from this.”</p>",
+    src: "Source: GoPoly.com box score; reporting by Amanda Avila" },
   { kind: "home", game: "utt", fans: 6478, title: "The quietest Saturday",
-    body: "<p>Only 6,478 fans came out for the Honored Alum Game, the smallest crowd of the season to that point. Utah Tech arrived winless at 0-7, led 20-11 at halftime and won 43-26, Cal Poly's worst loss of the season to that point.</p><p>Grigsby came out of the game for Bo Kelly, a change some fans had been asking for. Many fans left early. Cal Poly fell to 4-5 and 3-3 in the Big Sky.</p>",
-    src: "Source: GoPoly.com box score and recap" },
+    body: "<p>The drop in attendance reflected how the season was going. A season-low 6,500 fans showed up for Cal Poly’s home game against winless Utah Tech.</p><p>What followed didn’t help. Against a team at the bottom of the conference, the Mustangs turned the ball over six times — a season high and double their highest total in a game last season.</p><p>Five turnovers came in the second half, including three more interceptions from Grigsby Jr. As Utah Tech’s lead grew, fans began to leave. Some called for backup quarterback Bo Kelly, who got his chance when he replaced Grigsby Jr. in the fourth quarter.</p><p>The Mustangs were also missing key players. Star running back Jaden Green was out, along with receiver and captain Fidel Pitts. Captain and former All-American linebacker Mikey D’Amato had also missed his third straight game.</p><p>Now 3-3 in conference play, the Mustangs dropped to seventh in the Big Sky, with their playoff hopes diminishing.</p>",
+    src: "Source: GoPoly.com box score; reporting by Amanda Avila" },
   { kind: "home", game: "nau", fans: 6234, prev: [2024, 6231], title: "Senior Day",
-    body: "<p>The last home game of the season drew 6,234 fans, the smallest crowd of 2026. Bo Kelly started at quarterback and Jaden Green returned, and Cal Poly showed some fight early, tying the game 7-7. No. 6 Northern Arizona led 24-7 at halftime and pulled away to win 38-10.</p><p>There was no student section again. The loss dropped the Mustangs to 4-7 and 3-5 in the Big Sky and locked in a losing season.</p>",
-    src: "Source: GoPoly.com box score and recap" },
+    body: "<p>The final home game of the season and senior night was bittersweet. Although Cal Poly was on a three-game losing streak and any playoff hope was gone, there was marvel from community and family members on what Skipper had done with this team.</p><p>“We really felt that there was a change in the culture and a lot of positive energy,” said Michelle Bean, senior linebacker Troy’s mom. “The players seem like they're really playing to win versus playing not to lose, and we still feel that.”</p><p>Their riskier style of play this season has reflected in its highs and lows. But community members like what they have seen from Skipper so far.</p><p>“It's a building step here, and he's got the culture that it's win, win, win, win,” David Ramstead, dad of sophomore linebacker Shane, said. “That’s what they want to do. Who doesn’t? So they got to be all in, and they are all in. It’s been just really fun and exciting to watch him.”</p><p>The student section died, but the community still showed up with 6,200 people filling the home stands.</p><p>Cal Poly held its ground in the first half against No. 6 Northern Arizona with Jaden Green returning to help make plays with first-time starting quarterback Bo Kelly.</p><p>After scoring the first points of the night with a touchdown in the top of the second quarter, the Mustangs let momentum swing the other way with a blocked punt and never scored another. Cal Poly extended its losing streak to four with a 10-38 loss against NAU.</p>",
+    src: "Source: GoPoly.com box score; reporting by Amanda Avila" },
 ];
 
 /* Final margins (Cal Poly points minus opponent points), from GoPoly.com season schedules */
@@ -519,11 +543,11 @@ const HOME_META = {
     const body = s.body.replace("<p>", `<p><strong>${leadFor(s)}</strong> `);
     const g = s.game ? byId[s.game] : null;
     const at = SCHEDULE.indexOf(g);
-    const lastHome = SCHEDULE.slice(0, at).map(x => x.home).lastIndexOf(true);
-    const road = SCHEDULE.slice(lastHome + 1, at).filter(x => !x.home && x.result);
-    const roadLine = road.length ? `<p class="road">On the road since the last home game: ${road.map(x => `${x.result === "W" ? "won" : "lost"} ${x.opp} ${x.score}`).join("; ")}.</p>` : "";
+    const nextHome = SCHEDULE.findIndex((x, k) => k > at && x.home);
+    const after = SCHEDULE.slice(at + 1, nextHome < 0 ? at + 1 : nextHome).filter(x => ROAD_COPY[x.id]);
+    const roadHTML = after.map(x => `<h4 class="road-h">${x.date}, ${x.opp}: ${x.result} ${x.score}</h4>${ROAD_COPY[x.id]}`).join("");
     const prev = s.prev ? `<p class="prev">Last time ${g.opp.replace(/^No\. \d+ /, "")} played at Spanos, in ${s.prev[0]}: ${fmt(s.prev[1])} fans. This time: ${fmt(s.fans)}, ${fmt(s.fans - s.prev[1])} more.</p>` : "";
-    return `<h3>${s.title}</h3>${roadLine}${body}${prev}${s.src ? `<p class="src">${s.src}</p>` : ""}`;
+    return `<h3>${s.title}</h3>${body}${prev}${roadHTML}${s.src ? `<p class="src">${s.src}</p>` : ""}`;
   }
 
   /* Steps */
