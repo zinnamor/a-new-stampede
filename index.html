@@ -15,24 +15,27 @@
   --bg: #ffffff;
   --tint: #f3f4f3;
   --card: #f7f8f7;
-  --card-on: #e4f8f1;
-  --rule: #cfd3d1;
+  --card-on: #b7cdc2;
+  --rule: #b7cdc2;
   --ink: #111111;
-  --muted: #595959;
-  --mint: #1ccb96;
-  --on-mint: #111111;
-  --green: #08744f;
+  --muted: #54585a;
+  /* Cal Poly brand colors, ucm.calpoly.edu/color-guidelines: Poly Green #154734, Mustang Gold #BD8B13,
+     Farmers' Market #3A913F, Dexter Green #A4D65E, Poly Canyon #F2C75C, Stadium Gold #F8E08E,
+     Coast Sage #B7CDC2, Mission Beige #E4E3D3, Seal Gray #54585A, Kennedy Gray #8E9089 */
+  --mint: #154734;
+  --on-mint: #ffffff;
+  --green: #154734;
   --on-green: #ffffff;
-  --gold-text: #8a6100;
+  --gold-text: #bd8b13;
   --on-gold: #111111;
-  --seat-empty: #dfe3e1;
-  --seat-full: #0f9a70;
-  --seat-prev: #93e3c9;
-  --seat-over: #e6ab2b;
-  --turf: #5e9a73;
-  --turf-end: #4a815e;
+  --seat-empty: #e4e3d3;
+  --seat-full: #154734;
+  --seat-prev: #a4d65e;
+  --seat-over: #bd8b13;
+  --turf: #3a913f;
+  --turf-end: #154734;
   --turf-line: #eef6f1;
-  --win: #08744f;
+  --win: #154734;
   --loss: #b3261e;
   --close-muted: #b5b5b5;
   --display: "Oswald", "Arial Narrow", sans-serif;
@@ -40,6 +43,9 @@
   --meta: "Roboto", Helvetica, Arial, sans-serif;
   --measure: 36rem;
   --ease: cubic-bezier(.2, .7, .2, 1);
+  --canyon: #f2c75c;
+  --stadium-gold: #f8e08e;
+  --kennedy: #8e9089;
 }
 :root { color-scheme: light; }
 
@@ -85,16 +91,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 .cover .dek { max-width: 36rem; color: #ffffff; }
 .cover .small { color: #e6e6e6; margin: 0; }
 .cover-cap { position: absolute; right: 16px; bottom: 1rem; margin: 0; max-width: 26rem; text-align: right; }
-.bignum { background: #111111; color: #ffffff; }
+.bignum { background: var(--green); color: #ffffff; }
 .bignum-in { min-height: 100svh; align-content: center; }
 .bignum-in { width: 100%; max-width: 84rem; margin-inline: auto; padding: 4rem 16px; display: grid; gap: 1.5rem; justify-items: center; text-align: center; }
-.bn-num { font-family: var(--display); font-weight: 600; font-size: clamp(5.5rem, 24vw, 17rem); line-height: 1; margin: 0; color: var(--mint); font-variant-numeric: tabular-nums; }
+.bn-num { font-family: var(--display); font-weight: 600; font-size: clamp(5.5rem, 24vw, 17rem); line-height: 1; margin: 0; color: var(--canyon); font-variant-numeric: tabular-nums; }
 .bn-sub { font-size: clamp(1.125rem, 2vw, 1.4rem); line-height: 1.5; max-width: 36rem; margin: 0; color: rgba(255, 255, 255, 0.8); }
 .lede { max-width: 38rem; margin-inline: auto; padding-block: 5rem; display: grid; gap: 1.1rem; }
 .lede p { margin: 0; }
 .lede .lead::first-letter { font-family: var(--display); font-weight: 600; float: left; font-size: 5rem; line-height: 0.8; padding: 0.3rem 0.55rem 0 0; color: var(--green); }
-.pop { margin: 1rem 0; padding: 1.75rem 1.5rem; border-left: 6px solid var(--mint); background: var(--card-on); font-family: var(--display); font-weight: 500; font-style: normal; font-size: clamp(1.5rem, 3.5vw, 2.25rem); line-height: 1.2; }
-.pop cite { display: block; margin-top: 0.75rem; font-family: var(--meta); font-weight: 400; font-size: 1rem; font-style: normal; color: var(--muted); }
+.pop { margin: 1rem 0; padding: 1.75rem 1.5rem; border-left: 6px solid var(--seat-over); background: var(--green); color: #ffffff; font-family: var(--display); font-weight: 500; font-style: normal; font-size: clamp(1.5rem, 3.5vw, 2.25rem); line-height: 1.2; }
+.pop cite { display: block; margin-top: 0.75rem; font-family: var(--meta); font-weight: 400; font-size: 1rem; font-style: normal; color: var(--stadium-gold); }
 .pop.rise.wait { transform: scale(0.94) translateY(16px); }
 .chunk { position: relative; background-size: cover; background-position: center; background-attachment: fixed; color: #ffffff; }
 .chunk::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); }
@@ -209,7 +215,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 .rg-row { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.25rem 0.5rem; align-items: center; font-family: var(--meta); }
 .rg-row b { font-weight: 500; }
 .rg-t { position: relative; height: 16px; background: var(--tint); }
-.rg-b { position: absolute; top: 0; bottom: 0; background: #aab2ae; }
+.rg-b { position: absolute; top: 0; bottom: 0; background: var(--kennedy); }
 .rg-row.cur .rg-b { background: var(--seat-full); }
 .rg-a { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; background: var(--ink); }
 .rg-c { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--seat-over); }
@@ -384,7 +390,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
     </div>
     <div class="side" style="display:grid; gap:0.75rem; align-content:start;">
       <div class="rg" id="range"></div>
-      <p class="klegend"><span><i style="background:#aab2ae; border-radius:0"></i>Smallest to biggest crowd</span><span><i style="background:var(--ink); border-radius:0; width:3px"></i>Season average</span><span><i style="background:var(--seat-over); border-radius:0; width:3px"></i>Capacity</span></p>
+      <p class="klegend"><span><i style="background:var(--kennedy); border-radius:0"></i>Smallest to biggest crowd</span><span><i style="background:var(--ink); border-radius:0; width:3px"></i>Season average</span><span><i style="background:var(--seat-over); border-radius:0; width:3px"></i>Capacity</span></p>
     </div>
   </div>
 </section>
