@@ -34,8 +34,6 @@
   --turf-line: #eef6f1;
   --win: #08744f;
   --loss: #b3261e;
-  --close-bg: #111111;
-  --close-ink: #f2f2f2;
   --close-muted: #b5b5b5;
   --display: "Oswald", "Arial Narrow", sans-serif;
   --body: Georgia, "Times New Roman", serif;
@@ -268,14 +266,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 .finale cite { display: block; margin-top: 0.5rem; font-family: var(--meta); font-style: normal; font-size: 0.9375rem; color: var(--muted); }
 @media (min-width: 900px) { .next { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem; padding-block: 9rem; } }
 
-/* Close */
-.close { background: var(--close-bg); color: var(--close-ink); border-top: 6px solid var(--mint); }
-.close-in { max-width: 84rem; margin-inline: auto; padding-block: 5rem 3rem; display: grid; gap: 2rem; }
-.close .name { font-family: var(--display); font-weight: 600; font-size: clamp(2.5rem, 8vw, 6rem); line-height: 1.02; margin: 0; }
-.close .notes { font-family: var(--meta); display: grid; gap: 0.75rem; max-width: 38rem; font-size: 1rem; line-height: 1.55; color: var(--close-ink); }
-.close .notes p { margin: 0; }
-.close a { color: var(--close-ink); }
-
 /* Entrances: content is visible without script; script adds the starting offset only to what is below the fold. */
 .rise { transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0ms); }
 .rise.wait { opacity: 0; transform: translateY(28px); }
@@ -452,17 +442,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
   </div>
 </section>
 
-<footer class="close">
-  <div class="close-in wrap">
-    <p class="name rise">Standing Room Only</p>
-    <div class="notes">
-      <p>By Amanda Avila, Zack Innamorati and Jordan Jackson. A Cal Poly journalism senior project.</p>
-      <p>How we made this: each dot is 10 fans, rounded to the nearest 10. Attendance comes from official Cal Poly box scores at <a href="https://gopoly.com/sports/football/schedule/2026">GoPoly.com</a> and NCAA attendance reports. Averages for 2021 and 2022 were calculated from per-game box scores. Listed capacity of 11,075 is from GoPoly.com. The seat map shows the count, not the real seating chart.</p>
-      <p>Interview with Anthony Grigsby Jr. by Amanda Avila, October 2026.</p>
-      <p>Pictures: <a href="https://commons.wikimedia.org/wiki/File:CalPolyFootballStadiumIn2023.jpg">“CalPolyFootballStadiumIn2023”</a> by AlmanacHobbyist, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:JohnMaddenFootballCenterSignInSanLuisObispoCAIn2023.jpg">“JohnMaddenFootballCenterSignInSanLuisObispoCAIn2023”</a> by AlmanacHobbyist, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; both via Wikimedia Commons. Cal Poly "CP" logo from <a href="https://commons.wikimedia.org/wiki/File:Cal_Poly_Mustangs_logo.svg">Wikimedia Commons</a>; the mark belongs to Cal Poly. All other photos and the interview video by Zack Innamorati. The Idaho touchdown video is from ESPN College Football and Cal Poly Football on Instagram.</p>
-    </div>
-  </div>
-</footer>
 
 <script>
 /* ===== Story data: edit text and numbers here ===== */
