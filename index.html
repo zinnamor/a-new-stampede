@@ -26,16 +26,16 @@
   --on-mint: #ffffff;
   --green: #154734;
   --on-green: #ffffff;
-  --gold-text: #bd8b13;
+  --gold-text: #8a6100;
   --on-gold: #111111;
-  --seat-empty: #e4e3d3;
-  --seat-full: #154734;
-  --seat-prev: #a4d65e;
-  --seat-over: #bd8b13;
-  --turf: #3a913f;
-  --turf-end: #154734;
+  --seat-empty: #dfe3e1;
+  --seat-full: #0f9a70;
+  --seat-prev: #93e3c9;
+  --seat-over: #e6ab2b;
+  --turf: #5e9a73;
+  --turf-end: #4a815e;
   --turf-line: #eef6f1;
-  --win: #154734;
+  --win: #08744f;
   --loss: #b3261e;
   --close-muted: #b5b5b5;
   --display: "Oswald", "Arial Narrow", sans-serif;
@@ -44,6 +44,8 @@
   --measure: 36rem;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --canyon: #f2c75c;
+  --mustang: #bd8b13;
+  --farmers: #3a913f;
   --stadium-gold: #f8e08e;
   --kennedy: #8e9089;
 }
@@ -87,12 +89,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 .bignum { background: #111111; color: #ffffff; }
 .bignum-in { min-height: 100svh; align-content: center; }
 .bignum-in { width: 100%; max-width: 84rem; margin-inline: auto; padding: 4rem 16px; display: grid; gap: 1.5rem; justify-items: center; text-align: center; }
-.bn-num { font-family: var(--display); font-weight: 600; font-size: clamp(5.5rem, 24vw, 17rem); line-height: 1; margin: 0; color: var(--seat-over); font-variant-numeric: tabular-nums; }
+.bn-num { font-family: var(--display); font-weight: 600; font-size: clamp(5.5rem, 24vw, 17rem); line-height: 1; margin: 0; color: var(--mustang); font-variant-numeric: tabular-nums; }
 .bn-sub { font-size: clamp(1.125rem, 2vw, 1.4rem); line-height: 1.5; max-width: 36rem; margin: 0; color: rgba(255, 255, 255, 0.8); }
 .lede { max-width: 38rem; margin-inline: auto; padding-block: 5rem; display: grid; gap: 1.1rem; }
 .lede p { margin: 0; }
 .lede .lead::first-letter { font-family: var(--display); font-weight: 600; float: left; font-size: 5rem; line-height: 0.8; padding: 0.3rem 0.55rem 0 0; color: var(--green); }
-.pop { margin: 1rem 0; padding: 1.75rem 1.5rem; border-left: 6px solid var(--turf); background: rgba(183, 205, 194, 0.5); color: var(--green); font-family: var(--display); font-weight: 500; font-style: normal; font-size: clamp(1.5rem, 3.5vw, 2.25rem); line-height: 1.2; }
+.pop { margin: 1rem 0; padding: 1.75rem 1.5rem; border-left: 6px solid var(--farmers); background: rgba(183, 205, 194, 0.5); color: var(--green); font-family: var(--display); font-weight: 500; font-style: normal; font-size: clamp(1.5rem, 3.5vw, 2.25rem); line-height: 1.2; }
 .pop cite { display: block; margin-top: 0.75rem; font-family: var(--meta); font-weight: 400; font-size: 1rem; font-style: normal; color: var(--muted); }
 .pop.rise.wait { transform: scale(0.94) translateY(16px); }
 .chunk { position: relative; background-size: cover; background-position: center; background-attachment: fixed; color: #ffffff; }
