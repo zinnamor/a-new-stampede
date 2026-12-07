@@ -80,13 +80,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 .cover { position: relative; min-height: 88svh; display: grid; align-items: end; overflow: hidden; background: #111111; color: #ffffff; }
 .cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); animation: coverzoom 18s ease-out forwards; }
 @keyframes coverzoom { to { transform: scale(1); } }
-.cover-dim { position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.85)); } /* taste-skill-ignore: neutral scrim over the cover photo */
+.cover-dim { position: absolute; inset: 0; background: linear-gradient(rgba(17, 17, 17, 0.1), rgba(17, 17, 17, 0.35) 45%, rgba(17, 17, 17, 0.85) 82%, #111111 100%); } /* taste-skill-ignore: neutral scrim over the cover photo */
 .cover-in { position: relative; max-width: 84rem; width: 100%; margin-inline: auto; padding: 0 16px 4.5rem; display: grid; gap: 1rem; }
 .cover h1 { font-family: var(--display); font-weight: 600; font-size: clamp(3rem, 9vw, 7rem); line-height: 1; margin: 0; text-wrap: balance; }
 .cover .dek { max-width: 36rem; color: #ffffff; }
 .cover .small { color: #e6e6e6; margin: 0; }
 .cover-cap { position: absolute; right: 16px; bottom: 1rem; margin: 0; max-width: 26rem; text-align: right; }
-.bignum { background: linear-gradient(#111111 0%, #111111 68%, #ffffff 100%); color: #ffffff; } /* taste-skill-ignore: dark band fades into the white page below */
+.bignum { background: #111111; color: #ffffff; }
+.bignum-in { opacity: var(--bn-ink, 1); }
 .bignum-in { min-height: 100svh; align-content: center; }
 .bignum-in { width: 100%; max-width: 84rem; margin-inline: auto; padding: 4rem 16px; display: grid; gap: 1.5rem; justify-items: center; text-align: center; }
 .bn-num { font-family: var(--display); font-weight: 600; font-size: clamp(5.5rem, 24vw, 17rem); line-height: 1; margin: 0; color: #1ccb96; font-variant-numeric: tabular-nums; }
@@ -821,6 +822,24 @@ const HOME_META = {
       el.classList.add("wait");
       requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("wait")));
     });
+  }
+
+  /* Big-number band: solid black while you read it, then fades to white as you scroll out of it */
+  const bnBand = document.querySelector(".bignum");
+  if (bnBand && !reduceMotion) {
+    const FADE_START = 0.85, FADE_END = 0.25; /* band bottom edge, as a share of the viewport height */
+    const shade = p => { const v = Math.round(17 + (255 - 17) * p); return `rgb(${v}, ${v}, ${v})`; };
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight, bottom = bnBand.getBoundingClientRect().bottom;
+      const p = Math.min(1, Math.max(0, (FADE_START * vh - bottom) / ((FADE_START - FADE_END) * vh)));
+      bnBand.style.backgroundColor = shade(p);
+      bnBand.style.setProperty("--bn-ink", String(1 - p));
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   /* Mock post: like count climbs to the real number, then the heart pops */
