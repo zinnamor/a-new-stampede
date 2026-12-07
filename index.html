@@ -199,6 +199,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 .pre article { display: grid; gap: 1rem; align-content: start; max-width: 38rem; }
 .pre h2 { font-family: var(--display); font-weight: 600; font-size: 2rem; line-height: 1.1; margin: 0; }
 .pre p { margin: 0; }
+.pre figure { margin: 0; display: grid; gap: 0.6rem; }
+.pre figure img { display: block; width: 100%; height: auto; }
 .pre blockquote { margin: 0; padding-left: 0.9rem; border-left: 3px solid var(--seat-over); font-style: italic; }
 @media (min-width: 900px) { .pre { grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; } }
 
@@ -243,20 +245,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
 .lede .ig .ig-cap { padding-top: 4px; }
 .lede .ig .ig-more { color: #737373; padding-top: 4px; }
 .lede .ig .ig-date { font-size: 11px; letter-spacing: 0.03em; text-transform: uppercase; color: #737373; padding: 6px 12px 12px; }
-
-/* The building */
-.building { background: var(--tint); }
-.building-in { max-width: 84rem; margin-inline: auto; padding-block: 4rem; display: grid; gap: 2rem; }
-.building figure { margin: 0; display: grid; gap: 0.6rem; }
-.building img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-@media (min-width: 900px) { .building-in { grid-template-columns: 1fr 1fr; padding-block: 6rem; } .building figure:last-child { margin-top: 6rem; } }
-
-/* Quote */
-.quote { max-width: 84rem; margin-inline: auto; padding-block: 6rem; display: grid; gap: 1.75rem; align-items: center; }
-.quote video { aspect-ratio: 16 / 9; object-fit: cover; background: var(--tint); }
-.quote blockquote { margin: 0; padding-left: 1rem; border-left: 4px solid var(--mint); font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1.2; text-wrap: balance; max-width: 26rem; }
-.quote cite { display: block; margin-top: 0.9rem; font-style: normal; font-family: var(--meta); font-size: 1rem; }
-@media (min-width: 800px) { .quote { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; padding-block: 9rem; } .quote blockquote { font-size: 2.25rem; } }
 
 /* Season finale */
 .next { max-width: 84rem; margin-inline: auto; padding-block: 6rem; display: grid; gap: 1.5rem; }
@@ -351,6 +339,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
     </article>
     <article>
       <h2 class="rise">A home of their own</h2>
+      <figure class="rise">
+        <img src="assets/johnmaddenfootballcentersigninsanluisobispocain2023.jpg" alt="A fence banner on the Cal Poly campus reads John Madden Football Center, Coming Soon." width="1800" height="946">
+        <figcaption class="small">May 2023: a fence banner promises the John Madden Football Center. Photo by AlmanacHobbyist, CC BY-SA 4.0, via Wikimedia Commons.</figcaption>
+      </figure>
       <p class="rise">After four years of construction and an additional $15 million investment, the John Madden Football Center finally opened in June. The $45 million football-only facility gave players a place to eat, train and spend time together, strengthening the locker room culture Skipper wanted to build.</p>
       <blockquote class="rise">“We're together all the time. … It's a big space for us to just be a family.”</blockquote>
       <p class="small rise">Anthony Grigsby Jr., interview by Amanda Avila.</p>
@@ -393,33 +385,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--seat-over); out
     <div class="side" style="display:grid; gap:0.75rem; align-content:start;">
       <div class="rg" id="range"></div>
       <p class="klegend"><span><i style="background:#aab2ae; border-radius:0"></i>Smallest to biggest crowd</span><span><i style="background:var(--ink); border-radius:0; width:3px"></i>Season average</span><span><i style="background:var(--seat-over); border-radius:0; width:3px"></i>Capacity</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="building">
-  <div class="building-in wrap">
-    <figure class="rise">
-      <img src="assets/johnmaddenfootballcentersigninsanluisobispocain2023.jpg" alt="A fence banner on the Cal Poly campus reads John Madden Football Center, Coming Soon." width="1800" height="946">
-      <figcaption class="small">May 2023: a fence banner promises the John Madden Football Center. Photo by AlmanacHobbyist, CC BY-SA 4.0, via Wikimedia Commons.</figcaption>
-    </figure>
-    <figure class="rise" style="--d:120ms">
-      <img src="img/interview-wide.jpg" alt="Amanda Avila interviews quarterback Anthony Grigsby Jr. in a room with windows overlooking Spanos Stadium." width="1600" height="900">
-      <figcaption class="small">October 2026: Avila interviews quarterback Anthony Grigsby Jr. above the stadium.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="wrap">
-  <div class="quote">
-    <figure class="photo rise">
-      <video id="loop" muted loop playsinline preload="metadata" poster="img/grigsby-close.jpg" aria-label="Anthony Grigsby Jr. speaking during his interview">
-        <source src="img/grigsby-loop.mp4" type="video/mp4">
-      </video>
-    </figure>
-    <div class="rise" style="--d:120ms">
-      <blockquote>We're thinking about taking someone else's dreams and making it our own.</blockquote>
-      <cite class="small">Anthony Grigsby Jr., Cal Poly quarterback</cite>
     </div>
   </div>
 </section>
@@ -856,12 +821,6 @@ const HOME_META = {
       el.classList.add("wait");
       requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("wait")));
     });
-  }
-
-  /* The interview loop plays only while on screen, and never under reduced motion */
-  const loop = document.getElementById("loop");
-  if (loop && !reduceMotion && "IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) loop.play().catch(() => {}); else loop.pause(); }, { threshold: 0.25 }).observe(loop);
   }
 
   /* Mock post: like count climbs to the real number, then the heart pops */
